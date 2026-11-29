@@ -104,7 +104,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
         title: "Planering",
         points: [
           "Körplan per resurs: kommande arbeten dag för dag i den ordning arbetsledaren satt, utskrivbar och nåbar från stämpelterminalen.",
-          "Dagplan: dagens arbeten per resurs i körordning med material och vem som är på plats, för genomgången med verkstaden, och ett mötesläge för stor skärm.",
+          "Dagplan: dagens arbeten per resurs i körordning med material och vem som är på plats, för genomgången med verkstaden, och ett mötesläge för stor skärm. Dagens utleveranser och inleveranser kan visas på samma sätt.",
           "Samkörning: jobb med samma ingående material grupperas och läggs på samma dag intill varandra.",
           "Struktur: en kundorders eller tillverkningsorders hela träd på en dagaxel. Planera om strukturen planerar halvfabrikaten före ordern de ska till, och varje order får börja den dag dess material är klart.",
           "Behovsberäkningen räknar fram nettobehovet per artikel och vecka och föreslår inköps- och tillverkningsordrar, med senaste dag att beställa eller starta utifrån ledtiden.",

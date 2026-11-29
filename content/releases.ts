@@ -12,6 +12,37 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.8.31",
+    date: "2026-11-29",
+    summary:
+      "Nav känns mer som ett program på datorn. Kompakt är nytt förval och gör hela Nav tätare, och hela raden i en lista öppnar posten. Listorna sorteras på kolumnrubriken, fyller fönstret och hämtar fler rader när man rullar, och statusraden visar antalet rader, markerade rader med summa och när man senast sparade. Alla datumfält har en kalender med veckonummer, flikarna och listornas filter sparas på kontot, och dagplanens Mötesläge har fått Grupp, Visa, Utleveranser, Inleveranser och länkar.",
+    breaking: [
+      "Inga migrationer och ingen ändring i `.env`.",
+      "Kompakt är nytt förval för Täthet och gäller nu hela Nav på datorn, inte bara tabellerna. Den som inte har valt täthet ser ett tätare Nav efter uppdateringen, och Bekväm i användarmenyn ger tillbaka det gamla utseendet. `GET /me/settings` svarar `density: \"compact\"` när inget är valt.",
+    ],
+    added: [
+      "Täthet gäller hela programmet på datorn: text, rubriker, fält, knappar, dialoger och marginaler. Valen heter Kompakt och Bekväm (det gamla Normal). Telefonen, stämpelterminalen och dagplanens Mötesläge ser ut som förut.",
+      "Hela raden i en lista öppnar posten. Ctrl- eller ⌘-klick ger posten en egen flik, mittenklick öppnar en ny webbläsarflik och markerad text öppnar ingenting.",
+      "Sortering på kolumnrubriken i 35 listor: ett klick sorterar stigande, nästa fallande och det tredje tillbaka till listans egen ordning. Tomma värden hamnar sist och statusar sorteras i flödets ordning. Valet står i adressen, sparas per lista och följer med till Exportera.",
+      "Listor som fyller fönstret: på datorn räcker listan ned till statusraden med fast rubrikrad, och fler rader hämtas när man rullar mot slutet. Rader per sida styr hur många som hämtas åt gången. I smala fönster och på telefonen finns sidknapparna kvar, liksom i Behovsberäkningen och Meddelanden.",
+      "Statusraden visar sidan man står på: Visar 50 av 340 eller 340 rader, de markerade raderna med summa per kolumn och enhet, och Sparad hh:mm efter att ett formulär sparats. Skift-klick och Skift+↑/↓ markerar rader, och Esc tar bort markeringen.",
+      "F1 öppnar hjälpen för sidan man står på. Fönstret och webbläsarfliken heter som sidan även när Flikar är avslaget.",
+      "Datumväljaren: alla datumfält har en kalender med veckonummer som börjar på måndag och markerar helger och helgdagsregistrets fridagar och halvdagar. I fältet går det att skriva v52, v52 2027, +5, -3, 21/12, 1221 och idag. Telefonen använder sin egen datumväljare.",
+      "Flikarna sparas på kontot. Öppnar man Nav i en ny webbläsarflik eller på en annan dator öppnas flikarna från förra gången igen, och raden Flikarna från förra gången är öppna igen har Stäng alla.",
+      "Listorna minns sitt filter: en lista som öppnas utan filter får det man senast valde. Filtren som gäller står som brickor under verktygsraden, med ✕ på varje och Rensa filter. Sökningen sparas inte.",
+      "Utleveranser och Inleveranser under Visa i dagplanen listar dagens kundorderrader att skicka och inköpsorderrader att ta emot. Dagens lista tar också med det som är försenat, och på en fredag även helgen.",
+      "Dagplanens Mötesläge har samma Grupp och Visa som dagplanen. Länkarna öppnar kortet, och bakåt kommer man tillbaka till mötet med samma dag och visning. Mötet ändrar fortfarande ingenting.",
+      "Nytt i API:t: `?sort=<nyckel>` eller `?sort=-<nyckel>` på 35 listor och deras export (en okänd nyckel ger 400), `GET` och `PUT /me/open-tabs` och `GET /planning/day-plan/orders`. Listorna i `listColumns` under `/me/settings` tar `sort` och `filter`.",
+    ],
+    changed: [
+      "Kolumnrubrikerna är vanlig text i stället för spärrade versaler i Kompakt, och numren i tabellerna är understrukna först när man pekar på dem.",
+      "Knappar, menyer, flikar och kolumnrubriker markeras inte längre som text när man drar med musen. Data i fält och tabeller går att markera och kopiera som förut.",
+      "Sidhuvudets genvägar till grannregistren är knappar med modulens ikon, och Exportera har fått en ikon.",
+      "Skärmbilderna i manualen och på hemsidan är tagna i Kompakt.",
+      "Manualen säger rätt om var offertens och orderns e-post finns: på fliken Dokument.",
+    ],
+  },
+  {
     version: "0.8.30",
     date: "2026-11-27",
     summary:

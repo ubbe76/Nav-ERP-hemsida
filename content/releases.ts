@@ -12,6 +12,24 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.8.33",
+    date: "2026-11-30",
+    summary:
+      "API-nycklar och lösenord som sparas i Nav lagras nu krypterade i databasen med en nyckel som bara finns i serverns .env. En databasdump eller säkerhetskopia avslöjar dem alltså inte längre.",
+    breaking: [
+      "`.env` behöver en ny rad, `SECRETS_KEY`, innan uppdateringen startas, och `docker compose up` vägrar starta utan den. Skapa den med `echo \"SECRETS_KEY=$(openssl rand -hex 32)\" >> .env` och spara en kopia av raden på ett säkert ställe utanför servern, skilt från säkerhetskopiorna.",
+      "Vid första starten krypteras de nycklar och lösenord som redan är sparade, och inget behöver skrivas in igen. Återställs en säkerhetskopia på en server med en annan nyckel läses de sparade nycklarna och lösenorden som tomma och måste skrivas in igen. All annan data påverkas inte.",
+      "En migration (0240), som körs automatiskt när API:t startar: tilläggens webhook-hemlighet får plats för det krypterade värdet.",
+    ],
+    added: [
+      "Krypterade hemligheter: lösenorden för e-post (SMTP) och e-postlådorna för fakturor och ordererkännanden, AI-nyckeln, nycklarna till Sendify, nShift och Shipmondo, e-fakturans nyckel och webhook-hemlighet, Riksbankens nyckel och tilläggens webhook-hemligheter lagras med AES-256-GCM under `SECRETS_KEY`.",
+      "API:t kontrollerar nyckeln när det startar och skriver ett kort fingeravtryck av den i loggen, aldrig nyckeln själv. En nyckel som inte går att använda stoppar starten med en instruktion.",
+    ],
+    changed: [
+      "Manualen (System → Säkerhetskopiering och Drift & utveckling → Backup), README och SECURITY.md beskriver nyckeln och hur den sparas.",
+    ],
+  },
+  {
     version: "0.8.32",
     date: "2026-11-30",
     summary:

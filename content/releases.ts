@@ -12,6 +12,34 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.8.32",
+    date: "2026-11-30",
+    summary:
+      "Leverantörens ordererkännande kan läsas in som PDF eller foto, från inköpsordern, en egen inkorg eller en egen e-postlåda. Nav tolkar det med regler eller AI och bekräftar inköpsordern med leverantörens ordernummer och leveransdatum. Inköpsordern har fått fältet Leverantörens ordernummer, artikelsökningen hittar leverantörers och kunders artikelnummer, och en kundorder kan levereras direkt från Bekräftad.",
+    breaking: [
+      "Två migrationer (0238 och 0239), som körs automatiskt när API:t startar. Ingen ändring i `.env`.",
+      "En kundorder i status Bekräftad kan nu levereras utan Starta tillverkning. En delleverans behåller statusen, och den sista leveransen ger Levererad. Ångra utleverans från Levererad går till Under tillverkning bara när ordern har en tillverkad rad eller en kopplad tillverkningsorder, annars till Bekräftad. Faktureringen tar med delleverade ordrar i Bekräftad. Den som läser orderstatusen via API:t och räknar med att Bekräftad betyder att inget är levererat behöver ta hänsyn till det.",
+      "Avbryt order vägras på en order där något redan är levererat: 409 `sales-order-cancel-has-deliveries`.",
+      "Aviseringen E-postlådan för ordererkännanden kunde inte läsas är ny och syns för administratörer när den nya lådan är påslagen och senaste läsningen misslyckades.",
+    ],
+    added: [
+      "Inköp → Ordererkännanden: ladda upp leverantörens ordererkännande som PDF, JPEG eller PNG. Nav letar upp leverantören och inköpsordern och läser leverantörens ordernummer, leveransdatum (även en leveransvecka, som blir veckans fredag) och raderna.",
+      "Läs in ordererkännande… på inköpsorderkortet tar dig direkt till granskningen med ordern vald.",
+      "Granskningen visar originalet bredvid förslaget. Avvikelser i antal och pris visas per rad och förs bara över på de rader du väljer. Bekräfta ordern fyller i leverantörens ordernummer och de bekräftade leveransdatumen och sätter ordern i Bekräftad, och ordererkännandet sparas under inköpsorderns flik Dokument.",
+      "AI-tolkning av ordererkännanden med samma API-nyckel och modell som fakturorna. Läge för ordererkännanden under System → Fakturaskanning: Av, Automatiskt när reglerna inte räcker eller Bara med knappen.",
+      "En egen e-postlåda för ordererkännanden under System → Fakturaskanning, med samma inställningar, Testa anslutning och Senast lästa brev som fakturalådan.",
+      "Leverantörens ordernummer på inköpsordern. Det skrivs som Ert ordernummer på inköpsorderns PDF, listans sökning hittar det och exporten har kolumnen. Fakturaskanningen matchar en faktura mot ordern på numret, och Byt leverantör rensar det.",
+      "Artikelregistret, artikelväljaren, Ctrl K och Saldon hittar en artikel också på en leverantörs eller kunds artikelnummer, och träffen visas som Leverantörens art.nr eller Kundens art.nr. Inköpsorderlistan söker på leverantörens nummer och kundorder- och offertlistan på kundens.",
+      "Anslutning för fakturalådan: SSL/TLS (port 993) eller STARTTLS (port 143), som för SMTP. Anslutningsfelen säger mer, till exempel när certifikatet inte gäller för servernamnet, som är vanligt hos webbhotell.",
+      "Nytt i API:t: `/order-confirmations` (lista, uppladdning, granskning, tolkning, Bekräfta ordern, avvisa, återställ, radera), `POST /settings/invoice-scan/order-confirmation-mail/test` och `GET /settings/invoice-scan/order-confirmation-mail/log`, fälten `orderConfirmationAiMode` och `orderConfirmationMail` i `/settings/invoice-scan`, `supplierOrderNumber` på inköpsordern och `searchMatch` i `GET /articles` vid sökning.",
+    ],
+    changed: [
+      "Starta tillverkning visas bara när kundordern har en tillverkad rad.",
+      "Fakturalådan heter E-postlåda för fakturor och dess lista Senast lästa brev (fakturor), och loggen skriver fler än 10 bilagor i brevet i stället för fakturabilagor.",
+      "Verktygsraden på dokumenten blinkade vid vissa fönsterbredder. Det är rättat.",
+    ],
+  },
+  {
     version: "0.8.31",
     date: "2026-11-29",
     summary:

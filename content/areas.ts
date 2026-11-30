@@ -210,6 +210,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
           "Import och export av artiklar, struktur, operationer och priser i CSV eller Excel, med färdiga Excelmallar — kom igång med data från ert gamla system, och exportera, ändra och läs in igen.",
           "En ny artikel kan kopiera uppgifter, beredning, leverantörer och ritningar från en befintlig artikel.",
           "Artikelnummer ur en nummerserie, med egna serier per artikelgrupp.",
+          "Sökningen hittar en artikel också på leverantörers och kunders artikelnummer.",
         ],
       },
       {
@@ -352,6 +353,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
           "Leverantörsfakturor med attest, och inköpsdokument som skickas direkt via e-post, med kopia till fler kontakter och en egen adress för inköpsordrar.",
           "Leverantörens förval på nya dokument: Frakt på vårt konto, och huvudkontakten som Er referens.",
           "Leverantörernas e-fakturor via Peppol hamnar färdigtolkade i Fakturainkorgen, och originalet sparas som räkenskapsinformation.",
+          "Leverantörens ordererkännande som PDF eller foto, från inköpsordern, en egen inkorg eller en egen e-postlåda, tolkas med regler eller AI och bekräftar inköpsordern med leverantörens ordernummer och leveransdatum.",
           "Avsändning till legoleverantör med pallkort, och en egen leveransadress på inköpsordern, till exempel direkt till er kund.",
           "Önskat och bekräftat leveransdatum på inköpsordern och per rad — planeringen räknar med det bekräftade. Leverantörens bekräftelse kan registreras rad för rad, eller för hela ordern med Bekräfta, som gör de önskade datumen till bekräftade, och inköpsorderlistan visar om leverantören har bekräftat: Ja, Delvis eller Nej.",
           "Orderförteckning för kundorder och inköp med ordervärde och restvärde, som PDF och CSV.",

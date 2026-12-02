@@ -111,7 +111,10 @@ export const FEATURE_AREAS: FeatureArea[] = [
           "Beläggning: last mot tillgänglig tid per resurs och vecka eller dag, där röda dagar minskar kapaciteten.",
           "Produktionsplanering: Planera lägger operationerna på resursernas lediga tid dag för dag, med nästa operation arbetsdagen efter den föregående. En operation kan flyttas till en annan dag, också genom att dra den i Beläggningen, och låsas för hand, och en ny tillverkningsorder planeras direkt.",
           "Leveranstidskontrollen på kundordern räknar fram ett leveransdatum ur lager, inköp och kapacitet och kan skapa tillverkningsordrarna för det som saknas.",
-          "Leveransläget på kundordern visar om varje rad hinner i tid och vad som täcker den, och offerten räknar fram tidigaste leverans medan man skriver.",
+          "Skapa det som saknas på kundordern och tillverkningsordern: tillverkningsordrarna, inköpen och legot för det som fattas i ett svep, med inköpen på leverantörens inköpsorder i utkast.",
+          "Leveransläget på kundordern visar om varje rad hinner i tid och vad som täcker den, och varnar när material längre ned kommer sent eller saknas. Offerten räknar fram tidigaste leverans medan man skriver.",
+          "Fliken Försörjning på kundordern samlar det som saknas, det som är sent och inköpsordrar som inte är skickade, med åtgärden bredvid och orderns hela struktur under.",
+          "Ändras kundordern föreslår Nav vad som ska hända med tillverkningen och inköpen: minska, makulera, behålla till lager eller planera om.",
           "Pågående arbete visar i realtid vem som jobbar med vad.",
         ],
       },
@@ -132,7 +135,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
       steps: [
         "På artikelns flik Beredning finns plåten i strukturen och tre operationer i rutten: 10 Laserskärning, 20 Bockning och 30 Svetsning, var och en med ställtid, tid per enhet och resurs. Plåten är kopplad till operation 10.",
         "Kundordern bekräftas, och på kundorderkortet trycker ni Leveranstidskontroll. Kontrollen räknar med lager, öppna ordrar, materialets ledtid och resursernas lediga tid per dag, och visar leveransdatum och vad som begränsar, till exempel bockningen den 4–6 november.",
-        "Ni klickar Använd datumet med kryssrutan Skapa tillverkningsordrar för det som saknas ikryssad. Kundordern får sitt leveransdatum och en tillverkningsorder på 50 skapas, kopplad till kundorderraden, frisläppt och låst på de dagar kontrollen räknade med. Plåt som måste köpas föreslås i Tillverkning → Behovsberäkning.",
+        "Ni klickar Använd datumet med kryssrutan Skapa tillverkningsordrar för det som saknas ikryssad. Kundordern får sitt leveransdatum och en tillverkningsorder på 50 skapas, kopplad till kundorderraden, frisläppt och låst på de dagar kontrollen räknade med. Plåten som måste köpas köper ni med Skapa det som saknas på kundorderkortet, som lägger den på leverantörens inköpsorder.",
         "I Tillverkning → Beläggning syns ordern per resurs och vecka eller dag mot tillgänglig tid, och en vecka eller dag över 100 procent blir röd. Måste en operation flyttas gör ni det med Flytta… till en annan dag, och Planera lägger övriga ordrar på den tid som är kvar.",
         "Operatören vid lasern knappar in sitt anställningsnummer i stämpelterminalen, väljer Stämpla in på arbete, markerar operation 10 och trycker Starta valda. Vid Stämpla ut anges 30 OK och 2 kasserade med orsak. Tiden blir en tidrapport, plåt för 32 enheter dras från lagret och bockningen visar 30 av 50 redo.",
         "Varje utstämpling på svetsningen, som är sista operationen, lägger Antal OK i lager som färdiga varor. När alla 50 är inlevererade blir ordern Klar av sig själv.",
@@ -147,7 +150,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
       {
         question: "Fungerar Nav|ERP både för kundorderstyrd tillverkning och tillverkning mot lager?",
         answer:
-          "Ja. En tillverkningsorder kan skapas från en kundorderrad, från Leveranstidskontrollen eller för hand. För lagerartiklar sätter ni Beställningspunkt och Orderkvantitet på artikelns Lager-flik, så föreslår Behovsberäkningen en tillverkningsorder när det projicerade saldot faller under punkten. Kundordrar räknas som behov när de är bekräftade, offerter gör det inte.",
+          "Ja. Artikelns Styrning avgör. En orderstyrd artikel tillverkas och köps mot kundordrarna, från kundorderraden, Leveranstidskontrollen eller Skapa det som saknas. En lagerstyrd artikel fylls på mot säkerhetslager och beställningspunkt: ni sätter Beställningspunkt och Orderkvantitet på artikelns Lager-flik, så föreslår Behovsberäkningen en tillverkningsorder när det projicerade saldot faller under punkten. Kundordrar räknas som behov när de är bekräftade, offerter gör det inte.",
       },
       {
         question: "Följer planeringen operationsordningen?",
@@ -219,6 +222,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
         points: [
           "Artikelöversikten visar alla behov och allt inkommande i datumordning, med löpande disponibelt.",
           "Beställningspunkt, orderkvantitet och huvudleverantör med ledtid på samma ställe.",
+          "Styrning per artikel: en orderstyrd artikel köps och tillverkas mot order, en lagerstyrd fylls på mot säkerhetslager och beställningspunkt.",
           "Prognos för artiklar som säljs från lager: snittet av förbrukningen eller ett eget antal per månad. Kända order förbrukar prognosen.",
           "ABC-analys på förbrukningsvärde, som visar vilka artiklar som är värda beställningspunkt och säkerhetslager.",
           "Behovsberäkningen föreslår inköps- och tillverkningsordrar för alla artiklar på en gång.",
@@ -355,6 +359,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
           "Leverantörernas e-fakturor via Peppol hamnar färdigtolkade i Fakturainkorgen, och originalet sparas som räkenskapsinformation.",
           "Leverantörens ordererkännande som PDF eller foto, från inköpsordern, en egen inkorg eller en egen e-postlåda, tolkas med regler eller AI och bekräftar inköpsordern med leverantörens ordernummer och leveransdatum.",
           "Avsändning till legoleverantör med pallkort, och en egen leveransadress på inköpsordern, till exempel direkt till er kund.",
+          "Inköpsordern visar vad varje rad köps till, hela vägen till kundordern, och varnar när leverantörens datum kommer för sent för behovet.",
           "Önskat och bekräftat leveransdatum på inköpsordern och per rad — planeringen räknar med det bekräftade. Leverantörens bekräftelse kan registreras rad för rad, eller för hela ordern med Bekräfta, som gör de önskade datumen till bekräftade, och inköpsorderlistan visar om leverantören har bekräftat: Ja, Delvis eller Nej.",
           "Orderförteckning för kundorder och inköp med ordervärde och restvärde, som PDF och CSV.",
         ],

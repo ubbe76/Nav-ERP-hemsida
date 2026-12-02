@@ -12,6 +12,42 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.8.34",
+    date: "2026-12-02",
+    summary:
+      "Kundorder, tillverkningsorder och inköp hänger nu ihop. Skapa det som saknas tillverkar och köper det en kundorder eller tillverkningsorder saknar i ett svep. Inköpsordern visar vad varje rad köps till, och Leveransläget varnar när material kommer sent eller saknas. Ändringar på kundordern följer med till tillverkningen, och fliken Försörjning samlar allt för en order. Artikelns Styrning avgör nu om en artikel köps och tillverkas mot order eller fylls på mot lager, och fakturaskanningen läser fler fakturor rätt.",
+    breaking: [
+      "Inga migrationer och ingen ändring i `.env`.",
+      "Styrning på artikeln styr nu behovsberäkningen. En orderstyrd artikel köps och tillverkas bara mot verkliga behov. Dess Säkerhetslager och Beställningspunkt används inte längre, så den får inga påfyllnadsförslag. Artiklar som skapats i Nav utan att Styrning satts är orderstyrda. Filtret Orderstyrd med säkerhetslager/beställningspunkt i artikelregistret visar vilka det gäller. Byt dem till Lagerstyrd om de ska fyllas på mot lager.",
+      "Leveranstidskontrollens kryssruta Skapa tillverkningsordrar för det som saknas gör inga tillverkningsordrar för lagerstyrda artiklar, och inte heller för delarna under dem. De fylls på av behovsberäkningen.",
+      "Leverans i fara räknar nu också materialet. En kundorder är i fara när någon tillverkningsorder under en rad har köpt material som kommer efter att ordern ska starta (Material sent) eller material som inget täcker (Material saknas). Fler kundordrar kan därför stå i fara i listan, i filtret, i aviseringen Kundordrar med leverans i fara och på Översikten. Orsaken står i det nya fältet `riskCause`.",
+      "Aviseringen Inköp som kommer för sent för behovet är ny. Den är gul, ligger under Inköp och syns för alla med behörigheten Inköp. Den kommer med i den dagliga sammanställningen för den som har valt alla typer.",
+      "Skapa saknade halvfabrikat… på tillverkningsorderkortet och i Strukturvyn heter nu Skapa det som saknas… och köper också material och lego. API-rutten `POST /manufacturing-orders/:id/missing-components` svarar som förut.",
+    ],
+    added: [
+      "Skapa det som saknas… på kundorderkortet (Bekräftad och Under tillverkning), och raden Saknar order: … när något fattas. Knappen skapar tillverkningsordrarna för hela strukturen, inköpen per huvudleverantör och legooperationerna i ett svep. Inköpen hamnar på leverantörens äldsta inköpsorder i Utkast, eller på en ny.",
+      "Lagerstyrda artiklar som inte räcker visas i Skapa det som saknas med behovsberäkningens påfyllnadsförslag, som en kryssruta som inte är ikryssad från början. Efteråt kan varje inköpsorder mailas direkt.",
+      "Skapa det som saknas… på tillverkningsorderkortet gör samma sak för ordern: halvfabrikaten som saknar tillverkningsorder, det köpta materialet och legot. Det gäller även orderns egna legooperationer som inte är beställda.",
+      "Till på inköpsordern. Under varje rad står vad den köps till, till exempel Till TO-1050 → KO-1234 Kund AB · behövs 2026-11-24. Det kan också vara en kundorder direkt eller en legooperation, och Till lager för överskottet. En rad som kommer efter behovet visar N dagar för sent.",
+      "Efter Bekräfta, Bekräfta rader och ett inläst ordererkännande visas rutan Kommer för sent för behovet med de rader som kommer efter behovet. Inköpsorderlistan har ett statusfilter med samma namn.",
+      "Material sent och Material saknas på tillverkningsorderlistan, i Beläggningen och på tillverkningsorderkortet. Leveransläget på kundordern letar hela vägen ned genom halvfabrikaten och visar märket under raden.",
+      "Ta bort en rad eller Avbryt order på en kundorder med tillverkning eller inköp: välj vilka tillverkningsordrar som ska makuleras, så behålls övriga till lager. Inköpsrader i Utkast som köptes till raden kan tas bort samtidigt, och allt görs på en gång.",
+      "Sänks antalet på en kundorderrad föreslår Nav att minska tillverkningsordern. Materialet minskas i samma proportion, men aldrig under det som redan rapporterats.",
+      "Ändras leveransdatumet på kundordern öppnar Nav Planera om strukturen för tillverkningsordern, med det nya datumet ifyllt.",
+      "Fliken Försörjning på kundorderkortet. Överst står Att göra med det som saknas, det som är sent och inköpsordrar som inte är skickade, var och en med sin åtgärd. Under listan står orderns struktur, där inköpsordrarna visar leverantör och status. Att göra finns också i Strukturvyn när en kundorder ligger överst.",
+      "Filtret Styrning i artikelregistret. Artikelns Lager-flik och artikelöversikten säger när Säkerhetslager och Beställningspunkt inte används.",
+      "Fakturainkorgen hittar radernas artiklar även utan inköpsorder, ur leverantörens artikelnummer eller vårt artikelnummer i radtexten. Granskningen har fältet Artikel per rad.",
+      "Nya rutter i API:t: `GET`/`POST /sales-orders/:id/supply`, `GET`/`POST /manufacturing-orders/:id/supply`, `GET /purchase-orders/:id/coverage`, `GET`/`POST /sales-orders/:id/follow-up` och `POST /manufacturing-orders/:id/reduce-quantity`.",
+      "Nya filter och fält i API:t: statusfiltret `need_late` i inköpsorderlistan, `stockControl` i artikelregistret, `riskCause` och `materialLate`/`materialMissing` på leveransläget och tillverkningsordrarna, `documentStatus`/`partner` på leveranslägets och strukturens allokeringar och `rowArticles` på fakturaskanningen. Händelseloggen har de nya händelserna Det som saknas skapat, Antal minskat och Kopplingen till kundordern borttagen.",
+    ],
+    changed: [
+      "Fakturaskanningen hittar fakturanumret i rubriken (Faktura FA-10045) och tar moms och belopp ur beloppskolumnen bredvid etiketten. Den läser alla sorters streck som bindestreck och klarar organisationsnummer med mellanslag eller sekelsiffror. Ett organisationsnummer med fel kontrollsiffra fylls inte längre i som fakturans nummer. Det matchar bara en leverantör med exakt samma nummer, som Osäker med en kontrolltext.",
+      "Fakturainkorgen behåller artikeln från en e-faktura. Förut kunde raden tappa den eller hamna på en annan artikels inköpsorderrad.",
+      "Leveranstidskontrollen hänvisar till Skapa det som saknas för inköpen.",
+      "Manualen har nya avsnitt i Försäljning (Skapa det som saknas, Försörjning, När kundordern ändras), Tillverkning (Skapa det som saknas, Material sent och Material saknas) och Inköp (Till).",
+    ],
+  },
+  {
     version: "0.8.33",
     date: "2026-11-30",
     summary:

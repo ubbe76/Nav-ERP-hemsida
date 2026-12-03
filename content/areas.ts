@@ -214,6 +214,8 @@ export const FEATURE_AREAS: FeatureArea[] = [
           "En ny artikel kan kopiera uppgifter, beredning, leverantörer och ritningar från en befintlig artikel.",
           "Artikelnummer ur en nummerserie, med egna serier per artikelgrupp.",
           "Sökningen hittar en artikel också på leverantörers och kunders artikelnummer.",
+          "Material med fysisk densitet och stålhandelns handelsdensitet, hämtade ur FreeCADs materialbibliotek eller egna, och leverantörernas egna handelsdensiteter.",
+          "Artikelns form och mått ger teoretisk och verklig vikt för plåt, stång och rör, med fyrkantrörens hörnradier efter KKR, VKR eller precisionsrör, och katalogens vikt per meter för balk.",
         ],
       },
       {
@@ -360,6 +362,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
           "Leverantörens ordererkännande som PDF eller foto, från inköpsordern, en egen inkorg eller en egen e-postlåda, tolkas med regler eller AI och bekräftar inköpsordern med leverantörens ordernummer och leveransdatum.",
           "Avsändning till legoleverantör med pallkort, och en egen leveransadress på inköpsordern, till exempel direkt till er kund.",
           "Inköpsordern visar vad varje rad köps till, hela vägen till kundordern, och varnar när leverantörens datum kommer för sent för behovet.",
+          "Inköpsraden visar den teoretiska vikten med leverantörens handelsdensitet och priset per kg, och ett kilopris räknas om till à-pris.",
           "Önskat och bekräftat leveransdatum på inköpsordern och per rad — planeringen räknar med det bekräftade. Leverantörens bekräftelse kan registreras rad för rad, eller för hela ordern med Bekräfta, som gör de önskade datumen till bekräftade, och inköpsorderlistan visar om leverantören har bekräftat: Ja, Delvis eller Nej.",
           "Orderförteckning för kundorder och inköp med ordervärde och restvärde, som PDF och CSV.",
         ],

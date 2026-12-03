@@ -12,6 +12,32 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.8.35",
+    date: "2026-12-03",
+    summary:
+      "Artiklarna har fått material och form. Registret Artiklar → Material har en fysisk densitet och stålhandelns handelsdensitet för varje material, kan hämta materialen ur FreeCADs bibliotek och har leverantörernas egna handelsdensiteter. Med material och mått räknar artikelkortet teoretisk och verklig vikt för plåt, stång och rör, fyrkantrör efter KKR, VKR eller precisionsrör, och inköpsordern visar vad raderna väger och priset per kg.",
+    breaking: [
+      "Två migrationer (0241 och 0242), som körs automatiskt när API:t startar. Ingen ändring i `.env`.",
+      "Artikelimportens mall och artikelexporten har nya kolumner direkt efter Vikt (kg): Vikt per meter (kg/m), Material, Form, Form: standard och en kolumn per mått (Form: tjocklek (mm) och så vidare). Ett eget skript som läser exporten efter kolumnernas plats i stället för rubrikerna behöver ändras.",
+    ],
+    added: [
+      "Artiklar → Material: registret över material med Fysisk densitet och Handelsdensitet i kg/dm³. Handelsdensiteten är stålhandelns konvention för teoretisk vikt, till exempel 7,85 för kolstål, 8,00 för austenitiskt rostfritt och 2,70 för aluminium. Kolumnen Artiklar visar hur många artiklar som är gjorda av materialet.",
+      "Hämta från FreeCAD lägger in omkring 140 material ur det fria CAD-programmet FreeCADs materialbibliotek, med benämning, materialnummer, standard och densitet. Knappen kan tryckas igen, och ett fält som har ändrats i Nav skrivs aldrig över. Återställ skriver tillbaka bibliotekets värde i ett ändrat fält.",
+      "Leverantörernas handelsdensitet: en leverantör kan ha en egen handelsdensitet för ett material, och den går före materialets när leverantörens vikt räknas.",
+      "Material och form på artikelns flik Allmänt: material, form (plåt, plattstång, rund-, fyrkant- eller sexkantstång, rundrör, fyrkant-/rektangelrör eller balk/standardprofil) och mått i millimeter. Kortet räknar teoretisk vikt med handelsdensiteten och verklig vikt med den fysiska, per meter, per m² och per styck, och Använd som vikt skriver den verkliga vikten i Vikt (kg).",
+      "Fyrkant- och rektangelrör har valet Standard: Kallformat (KKR), EN 10219-2, Varmformat (VKR), EN 10210-2, och Precisionsrör, EN 10305-5. Tomma hörnradier räknas med standardens radier för godstjockleken, och en egen ytterradie utanför standardens tolerans ger en upplysning.",
+      "Vikt per meter (kg/m) är katalogens vikt för balk och standardprofiler. För andra former visar det tomma fältet den vikt som räknas ur formen, och skriver ni in leverantörens tabellvärde gäller det i stället, även på inköpsordern.",
+      "Teoretisk vikt och pris per kg på inköpsordern. Raden visar vad den väger med leverantörens handelsdensitet och vad priset blir per kg, och kortet visar orderns teoretiska vikt. Fältet Pris per kg i radens Ändra och i Lägg till rad räknar ut à-priset ur leverantörens kilopris.",
+      "Ett material som används på artiklar kan tas bort genom att artiklarna flyttas till ett annat material i samma steg.",
+      "Nya rutter i API:t: `GET`/`POST /materials`, `GET`/`PATCH`/`DELETE /materials/:id`, `POST /materials/freecad-import`, `POST /materials/:id/freecad-reset`, `GET /materials/:id/density`, `PUT`/`DELETE /materials/:id/suppliers/:supplierId` och `GET /articles/:id/trade-weight`. Artikeln har de nya fälten `materialId`, `profile` och `weightPerMeter`, och inköpsorderns rader har `tradeWeight`.",
+    ],
+    changed: [
+      "Säkerhetslager, Beställningspunkt, Orderkvantitet och Avrundning på artikelns flik Lager visar grundenheten i etiketten, till exempel Säkerhetslager (m), och Artikelöversikten skriver enheten efter värdena.",
+      "En hjälptext under ett fält lägger sig inte längre över fältet ovanför. Det syntes bland annat på datumfälten i inköpsorderns Lägg till rad och på kundorderradens leveransdatum.",
+      "Manualen har det nya avsnittet Material och densitet i kapitlet Artiklar, avsnittet Teoretisk vikt och pris per kg i Inköp och de nya kolumnerna i Importmallar.",
+    ],
+  },
+  {
     version: "0.8.34",
     date: "2026-12-02",
     summary:

@@ -12,6 +12,33 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.8.37",
+    date: "2026-12-03",
+    summary:
+      "Navs egen svenska materiallista med 164 vanliga material ersätter FreeCADs materialbibliotek, och materialen kan sökas på andra länders beteckningar som AISI 304 och SS 2333. Det är också lättare att se var man är och vilket fält man skriver i: fälten har tydliga kanter, sidan har en mörkare bakgrund så att korten syns, fältet med markören får en svag ton, och varje modul har en egen färg i menyn och på flikarna.",
+    breaking: [
+      "Två migrationer (0243 och 0244), som körs automatiskt när API:t startar. Ingen ändring i `.env`.",
+      "Materialens API heter om efter den nya listan. `POST /materials/freecad-import` heter `POST /materials/library-import` och `POST /materials/:id/freecad-reset` heter `POST /materials/:id/library-reset`. På materialet är `source` nu `library` i stället för `freecad`, `freecadUuid` heter `libraryId` och `freecadValues` heter `libraryValues`, och fältet `freecadCard` är borttaget. Felkoderna `material-not-freecad` och `material-freecad-card-missing` heter `material-not-in-library` och `material-library-entry-missing`.",
+      "Nästa Hämta Navs materiallista tar bort de FreeCAD-material som inte finns i Navs lista, till exempel betong, glas, trä och titan, om ingen artikel är gjord av dem, ingen leverantör har en egen handelsdensitet för dem och ingen har ändrat dem. Övriga blir egna material och står kvar. De FreeCAD-material som listan har tagit över får listans svenska namn och värden, utom i fält som har ändrats i Nav. S335JR blir till exempel S355JR.",
+      "Egna teman som sparats tidigare saknar de elva nya färgerna: tonen i fältet med markören och de tio modulfärgerna. Nav fyller i dem automatiskt och märker temat Behöver ses över. Öppna temat i redigeraren och spara om det.",
+    ],
+    added: [
+      "Navs materiallista under Artiklar → Material: 164 material som är vanliga i svenska verkstäder, med svenska kategorier och typer. Listan innehåller konstruktionsstål, tunnplåt och rör, seghärdnings-, sätthärdnings-, automat- och verktygsstål, rostfritt, gjutjärn, aluminium, koppar, mässing och brons, plaster och gummi. Varje densitet och beteckning i listan är bekräftad av två oberoende källor. Knappen heter Hämta Navs materiallista.",
+      "Andra beteckningar på materialen: materialets namn i andra standarder, till exempel AISI 304, SS 2333, UNS S30400 och det äldre DIN-namnet, högst 20 per material. Navs lista fyller i dem, och de kan ändras för hand. Registret, artikelns materialval och kolumnen Material i artikelimporten hittar materialet på dem, med eller utan mellanslag.",
+      "Artikelns materialval på fliken Allmänt är en sökbar väljare.",
+      "Färg per modul: varje moduls ikon i menyn har en egen dämpad färg, och modulen du är i fylls med sin färg. Varje flik har en linje i sin moduls färg överst, och modulpanelen har en markering i samma färg. Färgerna finns i alla tre teman och klarar kontrastkravet 3:1.",
+      "Fältet du skriver i får en svag ton i accentfärgen utöver ramen, så att det syns var markören står.",
+      "Temaredigeraren har gruppen Moduler under Avancerat. Under Kontrast står ett råd med Justera när fältens kanter eller modulfärgerna är svagare än 3:1. Samma råd visas när en temafil laddas upp. Temat går att spara och installera ändå.",
+      "Materialet har det nya fältet `designations` med standard och beteckning. Sökningen `GET /materials?search=` hittar materialet också på dess beteckningar.",
+    ],
+    changed: [
+      "Fältens kanter har minst kontrasten 3:1 mot kortet i alla tre teman, mot ungefär 1,3:1 tidigare. Sidans bakgrund är ett snäpp mörkare och kortens ramar tydligare, så att korten syns mot sidan. I det ljusa temat är hjälptexten, den gröna länktexten och den gula statustexten något mörkare, så att de fortfarande klarar 4,5:1 mot den mörkare bakgrunden.",
+      "Modulen du är i markeras i menyn med modulens egen färg i stället för accentfärgen, och sidan du står på i modulpanelen med en linje i samma färg.",
+      "Erkännandet av FreeCAD-materialen, förteckningen `licenses/FreeCAD-materials.md` och kortet i materialets dialog är borttagna, eftersom Nav inte längre använder FreeCADs data.",
+      "Manualen beskriver Navs materiallista och andra beteckningar i kapitlet Artiklar, modulfärgerna under Navigering och Flikar, och fältkanterna och modulfärgerna i temaredigeraren. Skärmbilderna i README och på hemsidan är tagna om med de nya färgerna.",
+    ],
+  },
+  {
     version: "0.8.36",
     date: "2026-12-03",
     summary:

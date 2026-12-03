@@ -214,7 +214,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
           "En ny artikel kan kopiera uppgifter, beredning, leverantörer och ritningar från en befintlig artikel.",
           "Artikelnummer ur en nummerserie, med egna serier per artikelgrupp.",
           "Sökningen hittar en artikel också på leverantörers och kunders artikelnummer.",
-          "Material med fysisk densitet och stålhandelns handelsdensitet, hämtade ur FreeCADs materialbibliotek eller egna, och leverantörernas egna handelsdensiteter.",
+          "Material med fysisk densitet och stålhandelns handelsdensitet, ur Navs svenska materiallista med 164 vanliga material eller egna, sökbara på andra standarders beteckningar som AISI 304 och SS 2333, och leverantörernas egna handelsdensiteter.",
           "Artikelns form och mått ger teoretisk och verklig vikt för plåt, stång och rör, med fyrkantrörens hörnradier efter KKR, VKR eller precisionsrör, och katalogens vikt per meter för balk.",
         ],
       },

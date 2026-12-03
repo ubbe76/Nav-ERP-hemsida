@@ -12,6 +12,22 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.8.36",
+    date: "2026-12-03",
+    summary:
+      "Materialen som Hämta från FreeCAD lägger in visar nu var de kommer ifrån. Varje FreeCAD-material visar sitt materialkort, sin upphovsperson och sin licens, och en förteckning över alla kort, licenser och vad Nav ändrar i datan följer med källkoden.",
+    breaking: ["Inga migrationer och ingen ändring i `.env`."],
+    added: [
+      "Materialets dialog visar för ett FreeCAD-material kortet, upphovspersonen och licensen, med länken upphovspersoner och licenser till förteckningen över alla kort.",
+      "Förteckningen `licenses/FreeCAD-materials.md` i källkoden anger FreeCAD-versionen datan kommer från, hur många kort varje licens gäller med länk till licensen, vad Nav ändrar i datan och varje kort med upphovsperson och licens.",
+      "`GET /materials/:id` har det nya fältet `freecadCard` med kortets fil, upphovsperson och licens.",
+    ],
+    changed: [
+      "Frågan före Hämta från FreeCAD säger att datan används under materialkortens egna licenser (LGPL, CC BY och CC BY-SA).",
+      "Manualens avsnitt Hämta från FreeCAD och README:s avsnitt om tredjepartsinnehåll beskriver licenserna.",
+    ],
+  },
+  {
     version: "0.8.35",
     date: "2026-12-03",
     summary:

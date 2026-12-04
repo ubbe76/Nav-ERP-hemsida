@@ -12,6 +12,33 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.8.38",
+    date: "2026-12-04",
+    summary:
+      "En artikel kan vara en plåtdetalj, och då räknar Nav vikten ur arean i den utbredda plåtens DXF-ritning. En DXF under Filer öppnas som en ritning med area och yttermått. Versionen uppdaterar också ramverken av säkerhetsskäl, med Next.js 16.4.6, Fastify 5, nodemailer 10 och zod 4, och uppladdningar mellan 10 och 20 MB fungerar nu.",
+    breaking: [
+      "Inga migrationer och ingen ändring i `.env`. Bygg om som vanligt med `docker compose build --pull`, eftersom flera ramverk är uppdaterade.",
+      "`TRUST_PROXY=1` litar nu bara på `X-Forwarded-For` när anropet kommer från en lokal adress: webbcontainern, loopback eller ett privat nät. Med Navs `docker-compose.yml` är det alltid så, och då behövs ingen ändring. Fastify 5 slutade godta ett antal mellanled. Utan rättelsen hade alla anrop fått webbcontainerns adress, och 30 felaktiga inloggningar från vem som helst hade spärrat alla.",
+      "API: ett DELETE-anrop med `Content-Type: application/json` och tom kropp ger nu 400 `invalid-request-body` (Fastify 5). Skicka rubriken bara med en kropp.",
+      "API: valideringsfelens `issues` följer zod 4. Fältet `type` heter `origin`, koden `invalid_enum_value` heter `invalid_value`, `invalid_string` heter `invalid_format`, och standardtexterna är nya. Felkoden `validation-failed` är densamma.",
+      "API: ett id som inte är en giltig UUID ger 400 `validation-failed`, i sökvägen och i kroppen. Det gäller ett id med fel versions- eller variantsiffra, till exempel `11111111-1111-1111-1111-111111111111`. Id som Nav själv skapar är alltid giltiga.",
+    ],
+    added: [
+      "Formen Plåtdetalj på artikelns flik Allmänt: tjocklek och area utan hål. Vikten blir area × tjocklek × densitet per styck.",
+      "Läs in DXF räknar ut arean ur den utbredda plåtens DXF-fil, från datorn eller bland artikelns filer. Filen läses i webbläsaren: linjer, bågar, ellipser, splines och block kopplas ihop, hålen dras av och bockningslinjer räknas inte. Ritningen visar vad som räknats, med yttermått, antal hål, enhet och skikt. Har filen flera detaljer går det att välja vilken som gäller. Filen kan sparas under Filer i samma steg.",
+      "DXF är en tillåten artikelfil under Filer. Den följer med när en order mejlas och till legoleverantören, men skrivs inte ut med tillverkningsordern, visas inte i terminalen och kan inte vara en ritningsrevisions fil.",
+      "En DXF under Filer, i beredningens panel Ritningar och filer och på artikelöversiktens rad Ritningar öppnas som en ritning med area, yttermått, hål och skikt, och kan laddas ner därifrån.",
+      "Artikelimporten och -exporten har kolumnen Form: area (mm²).",
+      "API: artikelns `profile` kan ha formen `sheet_part` med `thickness` och `area` (mm²), och `POST /articles/:id/files` tar emot `application/dxf`.",
+      "Guider på naverp.se: Nav|ERP bakom Tailscale (eller Headscale), NetBird och Twingate, med https och utan att öppna servern mot internet.",
+    ],
+    changed: [
+      "Säkerhetsuppdateringar: Next.js 16.2.10 → 16.4.6 rättar bland annat hål i bildoptimeringen som kunde ge fjärrkörning av kod. Fastify 4 → 5, eftersom Fastify 4 inte längre får säkerhetsrättelser. Dessutom nodemailer 10, mailparser 3.15 och zod 4. `npm audit` hittar inga kända sårbarheter.",
+      "Uppladdningar mellan 10 och 20 MB fungerar genom webben. Next skickade bara vidare de första 10 MB, så filen kom fram avklippt och uppladdningen slutade i ett serverfel. En fil över 20 MB får nu beskedet att den är för stor.",
+      "Manualen beskriver Plåtdetalj, Läs in DXF och DXF under Filer i kapitlet Artiklar, och kolumnen Form: area i Importmallar.",
+    ],
+  },
+  {
     version: "0.8.37",
     date: "2026-12-03",
     summary:

@@ -176,3 +176,26 @@ export function techArticle(chapter: ManualChapter, dateModified?: string) {
     ...(dateModified && { dateModified }),
   };
 }
+
+/**
+ * A guide under /guider/. `dateModified` is the day it was checked against the
+ * other product's documentation. Render it through withSoftware.
+ */
+export function guideArticle(guide: { slug: string; title: string; description: string; checked: string }) {
+  const url = absoluteUrl(`/guider/${guide.slug}/`);
+  return {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    headline: guide.title,
+    description: guide.description,
+    url,
+    mainEntityOfPage: url,
+    image: absoluteUrl(`/screenshots/${OG_IMAGE.file}`),
+    inLanguage: "sv-SE",
+    isPartOf: { "@id": WEBSITE_ID() },
+    about: { "@id": SOFTWARE_ID() },
+    author: { "@id": AUTHOR_ID() },
+    publisher: { "@id": ORG_ID() },
+    dateModified: guide.checked,
+  };
+}

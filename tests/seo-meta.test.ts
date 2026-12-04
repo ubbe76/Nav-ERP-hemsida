@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { FEATURE_AREAS } from "@/content/areas";
+import { GUIDES } from "@/content/guider";
 import { MANUAL_META } from "@/content/manual-meta";
 import { MANUAL_CHAPTERS } from "@/lib/manual";
 
@@ -11,6 +12,7 @@ const pages = [
     title: `${m.title} — manual`,
     description: m.description,
   })),
+  ...GUIDES.map((g) => ({ page: `/guider/${g.slug}/`, title: g.seoTitle, description: g.description })),
 ];
 
 describe("sökträffarna", () => {

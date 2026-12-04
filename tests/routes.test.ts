@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { FEATURE_AREAS } from "@/content/areas";
+import { GUIDES } from "@/content/guider";
 import { MANUAL_CHAPTERS } from "@/lib/manual";
 import { allRoutes } from "@/lib/routes";
 
@@ -22,6 +23,8 @@ describe("allRoutes", () => {
     expect(routes).toContain("/fragor/");
     expect(routes).toContain("/verktyg/paslagskalkyl/");
     expect(routes).toContain("/affarssystem-for-tillverkning/");
-    expect(routes).toHaveLength(12 + FEATURE_AREAS.length + MANUAL_CHAPTERS.length);
+    expect(routes).toContain("/guider/");
+    for (const g of GUIDES) expect(routes).toContain(`/guider/${g.slug}/`);
+    expect(routes).toHaveLength(13 + FEATURE_AREAS.length + GUIDES.length + MANUAL_CHAPTERS.length);
   });
 });

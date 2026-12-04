@@ -24,6 +24,7 @@ export async function SiteFooter() {
             <ul>
               <li><Link href="/funktioner/">Funktioner</Link></li>
               <li><Link href="/kom-igang/">Kom igång</Link></li>
+              <li><Link href="/guider/">Guider</Link></li>
               <li><Link href="/affarssystem-for-tillverkning/">Affärssystem för tillverkning</Link></li>
               <li><Link href="/gratis-affarssystem/">Gratis affärssystem</Link></li>
               <li><Link href="/fragor/">Vanliga frågor</Link></li>

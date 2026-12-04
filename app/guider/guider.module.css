@@ -1,0 +1,194 @@
+/* Shared by /guider/ and each guide page. */
+
+.group {
+  margin-top: 56px;
+}
+
+.groupTitle {
+  margin-bottom: 16px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.intro {
+  display: grid;
+  gap: 12px;
+  max-width: var(--measure);
+  margin-bottom: 28px;
+  color: var(--color-text-secondary);
+}
+
+.intro a,
+.box a,
+.section a,
+.sources a {
+  color: var(--accent-fg);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-card-grid-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  height: 100%;
+  padding: 20px 22px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-kpi-card);
+  background: var(--color-surface);
+  text-decoration: none;
+  transition: border-color 150ms ease;
+}
+
+.card:hover {
+  border-color: var(--color-border-control);
+}
+
+.cardTitle {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.cardText {
+  color: var(--color-text-secondary);
+  font-size: 14px;
+}
+
+.tableWrap {
+  max-width: 100%;
+  margin-top: 28px;
+  overflow-x: auto;
+}
+
+.table {
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.table th,
+.table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead th {
+  color: var(--color-text-primary);
+  font-family: var(--font-display);
+  font-size: 15px;
+}
+
+.table tbody th {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.table td {
+  color: var(--color-text-secondary);
+}
+
+.tableNote {
+  margin-top: 8px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+/* The guide page */
+
+.checked {
+  margin-bottom: 24px;
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.box {
+  max-width: 760px;
+  padding: 28px 32px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+}
+
+.h2 {
+  margin-bottom: 12px;
+  font-size: 24px;
+}
+
+.list {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 1.1em;
+  color: var(--color-text-secondary);
+}
+
+.steps {
+  margin-top: 72px;
+}
+
+.section {
+  display: grid;
+  gap: 12px;
+  max-width: 820px;
+  margin-top: 64px;
+  color: var(--color-text-secondary);
+}
+
+.section ul {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding-left: 1.1em;
+}
+
+.sources {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-left: 1.1em;
+  color: var(--color-text-secondary);
+}
+
+.others {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.others a {
+  color: var(--accent-fg);
+  font-weight: 600;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .box {
+    padding: 20px;
+  }
+}

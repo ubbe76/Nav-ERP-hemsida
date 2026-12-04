@@ -2,6 +2,7 @@
 // built from the same lists as the sitemap so it never goes stale.
 import { FEATURE_AREAS } from "@/content/areas";
 import { MANUAL_META } from "@/content/manual-meta";
+import { GUIDES } from "@/content/guider";
 import { RELEASES } from "@/content/releases";
 import { MANUAL_CHAPTERS } from "./manual";
 import { SITE, absoluteUrl } from "./site";
@@ -38,6 +39,11 @@ export function llmsTxt(): string {
     "## Funktioner",
     "",
     ...FEATURE_AREAS.map((a) => link(a.title, `/funktioner/${a.slug}/`, a.description)),
+    "",
+    "## Guider",
+    "",
+    link("Guider", "/guider/", "guider steg för steg för driften runt Nav|ERP"),
+    ...GUIDES.map((g) => link(g.title, `/guider/${g.slug}/`, g.description)),
     "",
     "## Manual",
     "",

@@ -6,6 +6,7 @@ import { CtaBand } from "@/components/CtaBand";
 import { DemoBox } from "@/components/DemoBox";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
+import { type Step, StepList } from "@/components/StepList";
 import { HARDWARE } from "@/content/hardware";
 import { SITE } from "@/lib/site";
 import { breadcrumbs } from "@/lib/structured-data";
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
     "Installera Nav|ERP på en egen server med Docker: uppmätta serverkrav, steg för steg, import av register, uppdatering, backup och en demo att prova först.",
 };
 
-const STEPS: Array<{ title: string; text: React.ReactNode; code?: string }> = [
+const STEPS: Step[] = [
   {
     title: "Installera Docker och skapa ett servicekonto",
     text: (
@@ -71,7 +72,8 @@ const STEPS: Array<{ title: string; text: React.ReactNode; code?: string }> = [
         Användarna behöver bara port 3000 — eller hellre en omvänd proxy med HTTPS framför den. Databasen och API:et
         lyssnar redan bara på servern själv. Ändra inte det i <code>docker-compose.yml</code>: Docker går förbi
         brandväggen ufw, så en port som publiceras på alla nätverk blir nåbar från internet även om brandväggen
-        säger stängt.
+        säger stängt. Ska Nav|ERP nås hemifrån, gör det genom en VPN — <Link href="/guider/">Guider</Link> visar hur
+        med Tailscale, NetBird och Twingate.
       </>
     ),
   },
@@ -128,20 +130,7 @@ export default function GetStartedPage() {
           </p>
         </section>
 
-        <ol className={styles.steps} aria-label="Installationssteg">
-          {STEPS.map((step, i) => (
-            <li key={step.title} className={styles.step}>
-              <span className={styles.number} aria-hidden>
-                {i + 1}
-              </span>
-              <div className={styles.stepBody}>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-                {step.code && <CodeBlock code={step.code} />}
-              </div>
-            </li>
-          ))}
-        </ol>
+        <StepList steps={STEPS} label="Installationssteg" className={styles.steps} />
 
         <section id="windows" className={`${styles.needs} ${styles.windows}`} aria-labelledby="windows-rubrik">
           <h2 id="windows-rubrik" className={styles.h2}>

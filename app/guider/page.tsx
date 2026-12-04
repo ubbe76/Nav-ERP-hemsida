@@ -31,13 +31,13 @@ const COMPARISON: Array<{ label: string; tailscale: string; netbird: string; twi
   },
   {
     label: "Kan köras på egen server",
-    tailscale: "Nej",
+    tailscale: "Ja, med Headscale (öppen källkod)",
     netbird: "Ja, öppen källkod",
     twingate: "Nej",
   },
   {
     label: "Gratis för ett företag",
-    tailscale: "Nej — Personal är för privat bruk",
+    tailscale: "Nej — Personal är för privat bruk (med Headscale: ja)",
     netbird: "Upp till 5 användare",
     twingate: "Upp till 5 användare",
   },
@@ -75,7 +75,8 @@ export default function GuidesPage() {
                 </p>
                 <p>
                   Har ni ingen VPN sedan tidigare är <Link href="/guider/tailscale/">Tailscale</Link> snabbast att komma
-                  igång med. <Link href="/guider/netbird/">NetBird</Link> passar den som vill köra allt själv, och{" "}
+                  igång med. <Link href="/guider/netbird/">NetBird</Link> — eller Tailscales appar med{" "}
+                  <Link href="/guider/tailscale/#headscale">Headscale</Link> — passar den som vill köra allt själv, och{" "}
                   <Link href="/guider/twingate/">Twingate</Link> den som redan använder det.
                 </p>
               </div>

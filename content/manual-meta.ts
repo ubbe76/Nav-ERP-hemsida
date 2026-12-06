@@ -57,6 +57,11 @@ export const MANUAL_META: Record<string, { title: string; description: string }>
     description:
       "Resurser och produktionsgrupper, tillverkningsorder, behovsberäkning, beläggning och planering per dag, pågående arbete och tidrapporter.",
   },
+  mobilen: {
+    title: "Mobilen: Nav på telefon och surfplatta",
+    description:
+      "Navs mobildel på telefon och surfplatta: inleverans, utleverans, inköps- och kundorder, artikel och saldo, flytt, rapportering och stämpling av arbeten.",
+  },
   terminal: {
     title: "Stämpelterminalen i verkstaden",
     description:

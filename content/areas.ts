@@ -229,6 +229,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
           "ABC-analys på förbrukningsvärde, som visar vilka artiklar som är värda beställningspunkt och säkerhetslager.",
           "Behovsberäkningen föreslår inköps- och tillverkningsordrar för alla artiklar på en gång.",
           "Artikelöversikten kan stå öppen bredvid behovsberäkningen. Den visar förslagen och materialet de behöver, så att ni ser vilket behov en order läggs mot.",
+          "Översiktsfönstret följer det ni klickar på i behovsberäkningen och Dagplan i ett eget fönster, också på en andra skärm. Inköps-, kund- och tillverkningsorder har egna översikter med raderna, materialet och det som täcker resten.",
           "Avrundning till hela förpackningar eller stänger, både i förslagen och på orderraderna.",
         ],
       },
@@ -244,6 +245,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
           "Huvudplats och alternativa lagerplatser per artikel, och ett lagerplatsregister med sök och saldo per plats. Ett lager är förvalt, och fler lager slås på med en inställning.",
           "Spårbarhet med batch- eller serienummer per artikel, med utgångsdatum och FEFO. Sidan Spårbarhet följer en batch bakåt till leverantören och framåt till kunden, och batch och serienummer skrivs på följesedel, pallkort och faktura.",
           "Skanning med handskanner eller mobilens kamera i inleverans, plock och inventering — artikelnummer, EAN, ordernummer, lagerplatsetiketter och GS1-koder med batch, serienummer och utgångsdatum, med etiketter för artiklar och lagerplatser.",
+          "Mobildelen på telefon och surfplatta: inleverans och utleverans med skanning, artikel och saldo, lagerplatsens innehåll och flytt, och inköps- och kundorder. På surfplattan står listan bredvid ordern.",
         ],
       },
     ],
@@ -603,6 +605,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
           "Arbetsordern med ritningarna skrivs ut med en knapp, eller av sig själv när någon stämplar in på orderns första operation eller på varje operation.",
           "Valfri kod på fyra siffror efter anställningsnumret. Den anställde väljer koden själv, så att ingen kan stämpla åt en kollega.",
           "Meddelanden från kontoret: en anslagstavla överst på terminalen och personliga meddelanden som den anställde kvitterar eller svarar på direkt i terminalen.",
+          "Terminalen fungerar på en surfplatta. På telefonen stämplar den anställde in och ut på arbeten under Stämpla i mobildelen, men bara när närvaron redan är instämplad på terminalen.",
         ],
       },
       {

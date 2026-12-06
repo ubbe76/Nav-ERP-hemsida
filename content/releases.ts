@@ -12,6 +12,35 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.8.39",
+    date: "2026-12-06",
+    summary:
+      "En telefon och en surfplatta öppnar nu Navs egen mobildel, med inleverans, utleverans, inköps- och kundorder, artikel och saldo, flytt, rapportering och stämpling av arbeten. På surfplattan står listan bredvid ordern. Ett översiktsfönster följer klicken i Behovsberäkningen och Dagplan, och inköps-, kund- och tillverkningsorder har fått egna översikter.",
+    breaking: [
+      "Två migrationer körs när API:et startar. `users.full_nav_on_phone` (0245) är urkryssad för alla konton. `users.full_nav_on_tablet` (0246) kryssas i för alla konton som finns och är urkryssad för nya.",
+      "En telefon och en surfplatta öppnar mobildelen efter inloggningen i stället för hela Nav. På surfplattan når de befintliga kontona resten av Nav med Öppna hela Nav, ett tryck per session. På telefonen gör bara konton med Får öppna hela Nav på telefonen det, och den rutan är urkryssad för alla, även administratörer. Båda rutorna finns under System → Användare. En dator visar som förut alltid hela Nav, och det gör också en surfplatta med styrplatta eller mus.",
+      "Stämpelterminalen går inte längre att öppna på en telefon, eftersom närvaro bara ska stämplas i verkstaden. Arbeten stämplas på telefonen under Stämpla i mobildelen. På en surfplatta öppnas terminalen som förut, och ett verkstadskonto som bara har stämpelterminalen hamnar direkt i den.",
+    ],
+    added: [
+      "Mobildelen på `/mobil`, en del av Nav och ingen egen app. Den har samma inloggning, behörigheter och version, och kan läggas på hemskärmen. Startskärmen har Skanna eller sök med kameran eller en handskanner, dagens inleveranser, leveranser och sena inköpsorder, och en ruta per rutin som behörighetsgruppen ger.",
+      "Mobildelens rutiner: Inleverans och Utleverans med I dag, Veckan och Alla, skanning, lagerplats, batch och serienummer, etiketter, pallkort och Ångra. Inköpsorder kan läsas, skapas och ändras, skickas, bekräftas, tas emot och stängas. Kundorder kan läsas, med kontakten och adressen, och levereras. Dessutom Artikel och saldo, lagerplatsens innehåll, Flytta och Rapportera. En länk till en order eller artikel, till exempel i ett mejl, öppnar samma sak i mobildelen.",
+      "Stämpla på telefonen: anställningsnummer och terminalkod som på terminalen, pågående arbeten, Stämpla in på arbete från terminalens operationslista och Stämpla ut med antal, kassation och pallkort. Den som inte är instämplad som närvarande får en varning och kan inte stämpla arbeten.",
+      "Surfplattan visar mobildelen i större format. Rutinerna står i fler kolumner, och i Inleverans, Utleverans, Inköpsorder, Kundorder och Artikel och saldo står listan kvar till vänster medan det valda visas till höger. Den öppna ordern är markerad i listan, och listan uppdateras efter en bokning.",
+      "Kryssrutorna Får öppna hela Nav på telefonen och Får öppna hela Nav på surfplattan under System → Användare, och Mobilvyn i användarmenyn för att gå tillbaka.",
+      "Översiktsfönstret: ett eget fönster som följer det man klickar på i Behovsberäkningen och Dagplan, medan man arbetar vidare i det första. Den flytande översikten har Tillbaka och Eget fönster.",
+      "Översikter för inköpsorder och kundorder (huvudet och raderna med leveransdatum, utan priser) och för tillverkningsorder (operationerna, alla materialrader med Antal, Uttaget och Kvar, det som täcker resten och halvfabrikatens tillverkningsordrar som ett träd). Översiktsknappen står vid numret i listornas tabellvy.",
+      "API: `fullNavOnPhone` och `fullNavOnTablet` på användaren i `GET /auth/me` och `GET /auth/users`, och i `POST`/`PATCH /auth/users`. `POST /stamp-sessions` tar `requireAttendance: true`, som ger 409 `not-present` i stället för att stämpla in närvaron. `GET /planning/structure` tar `withMaterials=true` för alla materialrader i trädet.",
+    ],
+    changed: [
+      "Resten i radens enhet är resten vid inleverans och utleverans. 1 st av en plåt på 24 kg räknades om till 23,9998 kg, och inköpsordern blev stående i Delvis mottagen för 0,0002 kg.",
+      "Modulpanelens grupper syns tydligare: en linje ovanför, rubriken i textfärg och funktionerna indragna under den.",
+      "Ingen vit blinkning när en funktion öppnas i en ny flik i mörkt tema (Safari som installerad app och Firefox).",
+      "Datumfältet på telefon och surfplatta går inte längre in över fältet bredvid i Safari, och mobildelens fält har 16 px text så att Safari inte zoomar in.",
+      "API-imagen bygger igen. `node:24-alpine` gick över till Alpine 3.25, som saknar `postgresql16-client`, så imagen är låst till Alpine 3.24.",
+      "Manualen har ett nytt kapitel, Mobilen. Komma igång beskriver översikterna och översiktsfönstret, System beskriver kryssrutorna och Stämpelterminalen beskriver telefonen och surfplattan.",
+    ],
+  },
+  {
     version: "0.8.38",
     date: "2026-12-04",
     summary:

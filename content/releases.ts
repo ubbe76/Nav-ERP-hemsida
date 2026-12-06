@@ -12,6 +12,25 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.8.40",
+    date: "2026-12-06",
+    summary:
+      "Mobildelen har fått egna sidor för Mina inställningar och Hjälp, så att telefonen och surfplattan inte längre visar hela Navs ram där. Mobilvyn och Öppna hela Nav fungerar bakom en proxy, och användarmenyn ryms på telefonens skärm.",
+    breaking: [
+      "Inga migrationer och ingen ändring i `.env`.",
+      "På en telefon eller surfplatta öppnar Hjälp och Mina inställningar nu mobildelens egna sidor. Datorsidorna `/hjalp` och `/mina-installningar` öppnas där bara för den som får öppna hela Nav på enheten och har valt Öppna hela Nav.",
+    ],
+    added: [
+      "Mina inställningar i mobildelen med Tema och Byt lösenord. E-postmallar och e-postsignatur ändras som förut på datorn.",
+      "Hjälp i mobildelen: manualens kapitel i mobilramen, och länkarna mellan kapitlen stannar i mobildelen.",
+    ],
+    changed: [
+      "Mobilvyn och Öppna hela Nav ledde till serverns interna adress (`localhost:3000`) när Nav körs bakom en proxy. Nu används en relativ adress.",
+      "Användarmenyn går inte längre förbi skärmens nederkant. På en telefon hamnade Version och Logga ut bakom webbläsarens verktygsrad. Menyn rullar nu inuti.",
+      "Manualens kapitel Mobilen beskriver kontomenyns Mina inställningar och Hjälp.",
+    ],
+  },
+  {
     version: "0.8.39",
     date: "2026-12-06",
     summary:

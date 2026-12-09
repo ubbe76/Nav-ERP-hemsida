@@ -92,7 +92,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
         id: "mobil",
         question: "Fungerar Nav|ERP på mobilen?",
         answer:
-          "Ja, i webbläsaren. En telefon och en surfplatta öppnar Navs mobildel med inleverans, utleverans, inköps- och kundorder, artikel och saldo, flytt, rapportering och stämpling av arbeten. På surfplattan står listan bredvid ordern. Vem som får öppna resten av Nav väljs per användare och enhet. Det finns ingen app i appbutikerna, men Nav kan läggas på hemskärmen. Närvaro stämplas på stämpelterminalen i verkstaden, som också fungerar på en surfplatta.",
+          "Ja, i webbläsaren. En telefon och en surfplatta öppnar Navs mobildel med inleverans, utleverans, inköps-, kund- och tillverkningsorder, artikel och saldo, flytt, rapportering och stämpling av arbeten. På surfplattan står listan bredvid ordern. Vem som får öppna resten av Nav väljs per användare och enhet. Det finns ingen app i appbutikerna, men Nav kan läggas på hemskärmen. Närvaro stämplas på stämpelterminalen i verkstaden, som också fungerar på en surfplatta.",
       },
     ],
   },

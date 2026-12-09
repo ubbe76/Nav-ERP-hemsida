@@ -12,6 +12,31 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.8.41",
+    date: "2026-12-09",
+    summary:
+      "Leverantörsfakturorna visar var varje faktura står i betalningen och betalas direkt från listan eller kortet. Inköpsordern kan påminna leverantören om ordererkännande eller leverans, en eller flera åt gången, och ett ordererkännande kan föra det nya priset till leverantörskatalogen och standardpriset per rad. Mobildelen har fått tillverkningsorder.",
+    breaking: [
+      "En migration körs när API:et startar (0247). Den lägger till två dokumenttyper i e-postloggen, `purchase_order_confirmation_reminder` och `purchase_order_delivery_reminder`, och ett index på loggen. Ingen ändring i `.env`.",
+      "En nyss inläst debiteringsavi under Inköp → Bankfiler bokför nu direkt de poster som stämmer exakt med betalfilen, så att fakturorna blir Betalda. Poster med annat belopp, returer och okända poster väntar som förut på Bokför.",
+      "En skannad tillverkningsorder i mobildelen öppnar ordern i stället för Rapportera. Rapportera är en knapp på ordern.",
+    ],
+    added: [
+      "Betalningsläge för leverantörsfakturor: Utkast, Att betala, I betalfil, Skickad till banken, Betald och Avbruten. Det räknas fram ur fakturans status och betalfil och lagras aldrig. Listan har flikarna Alla, Att godkänna, Att betala, Väntar på banken och Betalda, och kolumnerna Förfaller och Öppet.",
+      "Betala från listan: under Att betala och Öppna poster kryssar man i fakturor och väljer Skapa betalfil eller Registrera betalning…, för fakturor som redan är betalda i internetbanken. En kreditfaktura kvittas därifrån. Fakturakortet visar stegen Utkast → Godkänd → Betalning → Betald med nästa steg, och Registrera betalning… öppnar en dialog direkt på kortet.",
+      "Påminn leverantör… på inköpsordern, om ordererkännande (en Skickad order) eller om leverans (en öppen order med rader kvar). Mejlet har inköpsordern som PDF, och en leveranspåminnelse listar raderna som återstår med antal och datum. Texterna är två nya e-postmallar under Mina inställningar.",
+      "Påminn om ordererkännande… och Påminn om leverans… för flera ikryssade ordrar i inköpsorderlistan. Dialogen visar vilka ordrar som hoppas över. Fler påminnelser än Varna vid fler påminnelser än (System → Inställningar, förvalt 10) ger en varning. Listan har kolumnen Påmind, och ordern visar senaste påminnelsen.",
+      "Uppdatera leverantörens pris och Uppdatera standardpris per orderrad när ett ordererkännande läses in och priset skiljer sig. Leverantörens pris ändras för radens antal, alltså staffelsteget när ett steg gäller och annars grundpriset. Standardpriset blir priset per grundenhet i kronor med inköpsorderns kurs och kräver behörigheten Artiklar. Båda sparas i samma steg som Bekräfta ordern och syns i prishistoriken.",
+      "Tillverkningsorder i mobildelen: en lista med Öppna och Alla och markeringarna Sen, Halvfabrikat sent och Material saknas. Ordern visar antal och inlevererat, färdigdatum och planerade dagar, kundordern, operationerna med OK och kasserat, materialet med vad som täcker det och ritningarna. Den har knapparna Rapportera och Stämpla. Kundordern och artikeln i mobildelen länkar till tillverkningsordrarna.",
+      "API: `stage` och sorteringen `dueDate`/`openAmount` i `GET /supplier-invoices`, med `paymentStage`, `openAmount` och `paymentBatch` på raderna. `POST /purchase-orders/:id/reminders` med `kind` `confirmation`/`delivery`, sorteringen `lastReminder` i `GET /purchase-orders` och inställningen `purchaseReminderWarnLimit`. `updateSupplierPrice` och `updateStandardCost` per rad i `POST /order-confirmations/:id/apply`.",
+    ],
+    changed: [
+      "Täthet visas inte i användarmenyn på en telefon, och Flikar visas inte när fönstret är för smalt för flikar (under 1 100 px). Valen gjorde ingen skillnad där.",
+      "Stämpla i mobildelen kan visa bara en tillverkningsorders operationer, med Visa alla för resten.",
+      "Manualen beskriver betalningsläget och att betala från listan (Inköp och Ekonomi), påminnelserna och ordererkännandets priser (Inköp) och tillverkningsorder i mobildelen (Mobilen).",
+    ],
+  },
+  {
     version: "0.8.40",
     date: "2026-12-06",
     summary:

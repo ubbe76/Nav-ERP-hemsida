@@ -120,3 +120,35 @@
     padding: 20px;
   }
 }
+
+/* Installera med ett kommando: the script, first and in a card like Det här
+   behöver ni; the code blocks and lists need room around them. */
+.install {
+  display: grid;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.install > p,
+.install .list + p {
+  margin: 0;
+}
+
+.install .h3 {
+  margin: 12px 0 0;
+}
+
+/* Installera steg för steg: the manual installation under the script, with
+   its own heading above the step list. */
+.manual {
+  margin-top: 72px;
+}
+
+.manual > p {
+  max-width: 720px;
+  color: var(--color-text-secondary);
+}
+
+.manual .steps {
+  margin-top: 32px;
+}

@@ -35,10 +35,28 @@ test("installationsguiden säger att API-adressen lämnas tom och att bara port 
   await expect(guide).not.toContainText("4000");
 });
 
+test("installationsguiden visar installationsskriptet före stegen för hand", async ({ page }) => {
+  await page.goto("/kom-igang/");
+  const script = page.getByRole("region", { name: "Installera med ett kommando" });
+  await expect(script).toContainText(
+    "curl -fsSL https://raw.githubusercontent.com/ubbe76/Nav-ERP/main/scripts/installera.sh | sudo bash"
+  );
+  await expect(script).toContainText("engångskod");
+  await expect(script).toContainText("krypteringsnyckel");
+  await expect(script).toContainText("sudo nav uppdatera");
+  await expect(script.getByRole("link", { name: "Guider" })).toHaveAttribute("href", /\/guider\/$/);
+  const manual = page.getByRole("region", { name: "Installera steg för steg" });
+  await expect(manual.getByRole("list", { name: "Installationssteg" })).toBeVisible();
+  const scriptBox = await script.boundingBox();
+  const manualBox = await manual.boundingBox();
+  expect(scriptBox!.y).toBeLessThan(manualBox!.y);
+});
+
 test("installationsguiden kräver databaslösenordet och engångskoden", async ({ page }) => {
   await page.goto("/kom-igang/");
   const guide = page.getByRole("list", { name: "Installationssteg" });
   await expect(guide).toContainText("POSTGRES_PASSWORD");
+  await expect(guide).toContainText("SECRETS_KEY");
   await expect(guide).toContainText("Engångskod");
   await expect(guide).toContainText("docker compose logs api");
   await expect(guide).not.toContainText("5432");

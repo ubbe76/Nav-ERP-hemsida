@@ -9,6 +9,8 @@ export const SITE = {
   email: "info@naverp.se",
   repoUrl: "https://github.com/ubbe76/Nav-ERP",
   cloneUrl: "https://github.com/ubbe76/Nav-ERP.git",
+  // Raw files of the repository (the installation script on Kom igång).
+  rawUrl: "https://raw.githubusercontent.com/ubbe76/Nav-ERP",
   // The issue chooser: Felrapport, Förslag and the private security report.
   newIssueUrl: "https://github.com/ubbe76/Nav-ERP/issues/new/choose",
   securityUrl: "https://github.com/ubbe76/Nav-ERP/security/advisories/new",

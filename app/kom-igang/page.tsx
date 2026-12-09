@@ -13,10 +13,17 @@ import { breadcrumbs } from "@/lib/structured-data";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "Kom igång: installera med Docker",
+  title: "Kom igång: installera med ett kommando",
   description:
-    "Installera Nav|ERP på en egen server med Docker: uppmätta serverkrav, steg för steg, import av register, uppdatering, backup och en demo att prova först.",
+    "Installera Nav|ERP på en egen Ubuntu- eller Debian-server med ett kommando, eller steg för steg med Docker: uppmätta serverkrav, import av register, uppdatering, backup och en demo att prova först.",
 };
+
+// Installationsskriptet (scripts/installera.sh i Nav-ERP, från version
+// 0.8.42): the first way in — the user 2026-12-09, someone new to Linux and
+// Docker should not be scared off. The full manual installation stays below
+// as Installera steg för steg.
+const INSTALL_COMMAND = `curl -fsSL ${SITE.rawUrl}/main/scripts/installera.sh | sudo bash`;
+const READ_FIRST = `curl -fsSL -o installera.sh ${SITE.rawUrl}/main/scripts/installera.sh\nless installera.sh\nsudo bash installera.sh`;
 
 const STEPS: Step[] = [
   {
@@ -36,10 +43,12 @@ const STEPS: Step[] = [
     text: (
       <>
         Logga in som <code>naverp</code>, hämta koden och skapa <code>.env</code> från mallen med kommandona nedan —{" "}
-        <code>chmod 600</code> gör att bara kontot kan läsa filen. Fyll sedan i två obligatoriska
+        <code>chmod 600</code> gör att bara kontot kan läsa filen. Fyll sedan i tre obligatoriska
         värden i <code>.env</code> — så länge de är tomma vägrar Docker Compose starta:{" "}
-        <code>POSTGRES_PASSWORD</code>, databasens lösenord (<code>openssl rand -hex 24</code>), och{" "}
-        <code>JWT_SECRET</code>, som signerar inloggningarna (<code>openssl rand -hex 32</code>). Sätt också{" "}
+        <code>POSTGRES_PASSWORD</code>, databasens lösenord (<code>openssl rand -hex 24</code>),{" "}
+        <code>JWT_SECRET</code>, som signerar inloggningarna (<code>openssl rand -hex 32</code>), och{" "}
+        <code>SECRETS_KEY</code>, som krypterar API-nycklar och lösenord som sparas i Nav (
+        <code>openssl rand -hex 32</code>) — spara en kopia av den utanför servern. Sätt också{" "}
         <code>WEB_ORIGIN</code> till adressen användarna når webben på, t.ex. <code>http://er-server:3000</code>.
         Lämna NEXT_PUBLIC_API_URL tom — webben skickar själv vidare anropen till API:et. Kör ni utan HTTPS i ett
         internt nätverk, sätt även <code>COOKIE_SECURE=false</code>, annars går det inte att logga in.
@@ -86,7 +95,7 @@ export default function GetStartedPage() {
       <PageHero
         eyebrow="Kom igång"
         title="Från tom server till inloggad"
-        lead="Nav|ERP körs i Docker: databas, API och webb i tre containrar. Den här guiden är för den som installerar — IT-ansvarig, konsult eller den på företaget som är van vid en terminal."
+        lead="Nav|ERP körs i Docker: databas, API och webb i tre containrar. På en Ubuntu- eller Debian-server installeras allt med ett kommando — det räcker att kunna klistra in det i en terminal."
       />
 
       <div className="container">
@@ -108,12 +117,16 @@ export default function GetStartedPage() {
           <h2 className={styles.h2}>Det här behöver ni</h2>
           <ul className={styles.list}>
             <li>
-              En Linux-server med Docker — en VPS eller en maskin i ert eget nätverk. Node.js och PostgreSQL behövs
-              inte, allt körs i containrar. Vill ni prova på en Windows-dator, se <a href="#windows">På Windows</a>{" "}
-              nedan.
+              En Linux-server — en maskin i ert eget nätverk eller en VPS, med x86 eller 64-bitars ARM. Med
+              installationsskriptet ska den köra Ubuntu eller Debian; Docker, Node.js och PostgreSQL behövs inte i
+              förväg. Andra Linux-system: <a href="#steg-for-steg">Installera steg för steg</a>. Vill ni prova på en
+              Windows-dator, se <a href="#windows">På Windows</a> nedan.
             </li>
-            <li>Git, för att hämta och uppdatera källkoden.</li>
-            <li>Någon som är van vid en terminal. Resten av företaget behöver bara en webbläsare.</li>
+            <li>Ett konto på servern som får använda <code>sudo</code>.</li>
+            <li>
+              Någon som kan öppna en terminal på servern och klistra in ett kommando. Resten av företaget behöver bara
+              en webbläsare.
+            </li>
           </ul>
           <h3 id="krav" className={styles.h3}>
             Serverns storlek
@@ -130,7 +143,70 @@ export default function GetStartedPage() {
           </p>
         </section>
 
-        <StepList steps={STEPS} label="Installationssteg" className={styles.steps} />
+        <section id="installera" className={`${styles.needs} ${styles.install}`} aria-labelledby="installera-rubrik">
+          <h2 id="installera-rubrik" className={styles.h2}>
+            Installera med ett kommando
+          </h2>
+          <p>Logga in på servern och klistra in:</p>
+          <CodeBlock code={INSTALL_COMMAND} />
+          <p>
+            Skriptet frågar bara vilken adress användarna ska öppna Nav|ERP på — förvalet är serverns adress i ert
+            nätverk — och gör sedan resten:
+          </p>
+          <ul className={styles.list}>
+            <li>kontrollerar att servern räcker till och installerar Docker om det behövs,</li>
+            <li>
+              skapar servicekontot <code>naverp</code> och inställningsfilen med nya slumpade lösenord och nycklar,
+            </li>
+            <li>hämtar det färdigbyggda programmet och startar Nav|ERP — första starten tar några minuter,</li>
+            <li>lägger upp en säkerhetskopia av databasen varje natt.</li>
+          </ul>
+          <p>
+            När det är klart visar skriptet adressen och en <strong>engångskod</strong>. Öppna adressen, skapa det
+            första kontot med koden — det blir administratör — och följ Kom igång inne i Nav|ERP. Skriptet visar
+            också en <strong>krypteringsnyckel</strong>: spara den i en lösenordshanterare, utanför servern. En
+            återställning på en ny server behöver den.
+          </p>
+          <p>
+            Nav|ERP installeras för ert lokala nätverk, och skriptet öppnar ingenting mot internet. Ska det nås
+            hemifrån, gör det genom en VPN — <Link href="/guider/">Guider</Link> visar hur med Tailscale, NetBird och
+            Twingate. Vill ni läsa skriptet innan det körs:
+          </p>
+          <CodeBlock code={READ_FIRST} />
+          <h3 id="nav" className={styles.h3}>
+            Kommandot nav
+          </h3>
+          <p>Efter installationen sköts Nav|ERP på servern med kommandot nav:</p>
+          <ul className={styles.list}>
+            <li>
+              <code>sudo nav status</code> — version, adress, läget och senaste säkerhetskopian
+            </li>
+            <li>
+              <code>sudo nav uppdatera</code> — ny version, med en säkerhetskopia först
+            </li>
+            <li>
+              <code>sudo nav säkerhetskopia</code> — en säkerhetskopia nu
+            </li>
+            <li>
+              <code>sudo nav loggar</code> — loggarna, om något krånglar
+            </li>
+            <li>
+              <code>sudo nav hjälp</code> — alla kommandon
+            </li>
+          </ul>
+        </section>
+
+        <section id="steg-for-steg" className={styles.manual} aria-labelledby="steg-for-steg-rubrik">
+          <h2 id="steg-for-steg-rubrik" className={styles.h2}>
+            Installera steg för steg
+          </h2>
+          <p>
+            Samma installation för hand — för andra Linux-system än Ubuntu och Debian, eller om ni vill se och styra
+            varje steg. Här byggs programmet på servern, och det kräver mer minne än skriptet (se{" "}
+            <a href="#krav">Serverns storlek</a>).
+          </p>
+          <StepList steps={STEPS} label="Installationssteg" className={styles.steps} />
+        </section>
 
         <section id="windows" className={`${styles.needs} ${styles.windows}`} aria-labelledby="windows-rubrik">
           <h2 id="windows-rubrik" className={styles.h2}>
@@ -147,7 +223,8 @@ export default function GetStartedPage() {
             </li>
             <li>
               Hämta koden <strong>inne i WSL</strong>, t.ex. till <code>~/Nav-ERP</code> i Ubuntu-terminalen — inte
-              under <code>C:\</code>. Följ sedan stegen ovan i den terminalen.
+              under <code>C:\</code>. Följ sedan <a href="#steg-for-steg">Installera steg för steg</a> i den
+              terminalen.
             </li>
             <li>
               Skripten för backup och återställning körs i WSL-terminalen. Hur nattlig backup schemaläggs står i{" "}
@@ -176,10 +253,15 @@ export default function GetStartedPage() {
           <div>
             <h2 className={styles.h2}>Uppdatera</h2>
             <p>
-              Nya versioner hämtas med git, och databasen migreras automatiskt när API:et startar. Läs först vad som
-              kräver åtgärd under <Link href="/versioner/">Versioner</Link>. Installerade ni före version
-              0.1.0-alpha? Lägg då först till <code>POSTGRES_PASSWORD=erp_dev_password</code> i <code>.env</code> — en
-              befintlig databas behåller sitt lösenord — och läs README:ns avsnitt om att uppdatera.
+              Installerat med skriptet: <code>sudo nav uppdatera</code> tar en säkerhetskopia, hämtar den nya
+              versionen och startar om. Databasen migreras automatiskt när API:et startar. Läs först vad som kräver
+              åtgärd under <Link href="/versioner/">Versioner</Link>.
+            </p>
+            <CodeBlock code="sudo nav uppdatera" />
+            <p>
+              Installerat steg för steg: nya versioner hämtas med git. Installerade ni före version 0.1.0-alpha? Lägg
+              då först till <code>POSTGRES_PASSWORD=erp_dev_password</code> i <code>.env</code> — en befintlig databas
+              behåller sitt lösenord — och läs README:ns avsnitt om att uppdatera.
             </p>
             <CodeBlock code={"git pull\ndocker compose build --pull\ndocker compose up -d"} />
           </div>
@@ -187,7 +269,8 @@ export default function GetStartedPage() {
             <h2 className={styles.h2}>Säkerhetskopiering</h2>
             <p>
               En administratör kan när som helst ladda ner en komplett databasdump under System → Säkerhetskopiering.
-              Nattlig backup och återställning beskrivs i manualen.
+              Installationsskriptet lägger upp en nattlig säkerhetskopia på servern. Bokföringslagen kräver dessutom
+              en kopia på en annan plats — det, och återställning, beskrivs i manualen.
             </p>
             <ul className={styles.links}>
               <li><Link href="/hjalp/drift-utveckling/#backup">Backup och återställning</Link></li>

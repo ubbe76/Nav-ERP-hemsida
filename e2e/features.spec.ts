@@ -45,6 +45,14 @@ test("installationsguiden visar installationsskriptet före stegen för hand", a
   await expect(script).toContainText("krypteringsnyckel");
   await expect(script).toContainText("sudo nav uppdatera");
   await expect(script.getByRole("link", { name: "Guider" })).toHaveAttribute("href", /\/guider\/$/);
+  const mac = page.getByRole("region", { name: "På Mac" });
+  await expect(mac).toContainText(
+    "curl -fsSL https://raw.githubusercontent.com/ubbe76/Nav-ERP/main/scripts/installera-mac.sh | bash"
+  );
+  await expect(mac.getByRole("link", { name: "Installera på en Mac" })).toHaveAttribute(
+    "href",
+    /\/hjalp\/drift-utveckling\/#installera-pa-en-mac$/
+  );
   const manual = page.getByRole("region", { name: "Installera steg för steg" });
   await expect(manual.getByRole("list", { name: "Installationssteg" })).toBeVisible();
   const scriptBox = await script.boundingBox();

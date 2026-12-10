@@ -15,7 +15,7 @@ import styles from "./page.module.css";
 export const metadata: Metadata = {
   title: "Kom igång: installera med ett kommando",
   description:
-    "Installera Nav|ERP på en egen Ubuntu- eller Debian-server med ett kommando, eller steg för steg med Docker: uppmätta serverkrav, import av register, uppdatering, backup och en demo att prova först.",
+    "Installera Nav|ERP på en egen Ubuntu- eller Debian-server eller en Mac med ett kommando, eller steg för steg med Docker: uppmätta serverkrav, import av register, uppdatering, backup och en demo att prova först.",
 };
 
 // Installationsskriptet (scripts/installera.sh i Nav-ERP, från version
@@ -24,6 +24,9 @@ export const metadata: Metadata = {
 // as Installera steg för steg.
 const INSTALL_COMMAND = `curl -fsSL ${SITE.rawUrl}/main/scripts/installera.sh | sudo bash`;
 const READ_FIRST = `curl -fsSL -o installera.sh ${SITE.rawUrl}/main/scripts/installera.sh\nless installera.sh\nsudo bash installera.sh`;
+// The Mac's own script (scripts/installera-mac.sh, from version 0.8.43, the
+// user's test on a real Mac 2026-12-10): Docker Desktop, no sudo.
+const MAC_COMMAND = `curl -fsSL ${SITE.rawUrl}/main/scripts/installera-mac.sh | bash`;
 
 const STEPS: Step[] = [
   {
@@ -95,7 +98,7 @@ export default function GetStartedPage() {
       <PageHero
         eyebrow="Kom igång"
         title="Från tom server till inloggad"
-        lead="Nav|ERP körs i Docker: databas, API och webb i tre containrar. På en Ubuntu- eller Debian-server installeras allt med ett kommando — det räcker att kunna klistra in det i en terminal."
+        lead="Nav|ERP körs i Docker: databas, API och webb i tre containrar. På en Ubuntu- eller Debian-server, eller en Mac, installeras allt med ett kommando — det räcker att kunna klistra in det i en terminal."
       />
 
       <div className="container">
@@ -119,8 +122,9 @@ export default function GetStartedPage() {
             <li>
               En Linux-server — en maskin i ert eget nätverk eller en VPS, med x86 eller 64-bitars ARM. Med
               installationsskriptet ska den köra Ubuntu eller Debian; Docker, Node.js och PostgreSQL behövs inte i
-              förväg. Andra Linux-system: <a href="#steg-for-steg">Installera steg för steg</a>. Vill ni prova på en
-              Windows-dator, se <a href="#windows">På Windows</a> nedan.
+              förväg. Andra Linux-system: <a href="#steg-for-steg">Installera steg för steg</a>. En Mac går också, se{" "}
+              <a href="#mac">På Mac</a>, och vill ni prova på en Windows-dator, se <a href="#windows">På Windows</a>{" "}
+              nedan.
             </li>
             <li>Ett konto på servern som får använda <code>sudo</code>.</li>
             <li>
@@ -194,6 +198,41 @@ export default function GetStartedPage() {
               <code>sudo nav hjälp</code> — alla kommandon
             </li>
           </ul>
+        </section>
+
+        <section id="mac" className={`${styles.needs} ${styles.install}`} aria-labelledby="mac-rubrik">
+          <h2 id="mac-rubrik" className={styles.h2}>
+            På Mac
+          </h2>
+          <p>
+            På en Mac med Apple-processor eller Intel installeras Nav|ERP med ett kommando i Terminal. Kör det som det
+            konto Nav|ERP ska höra till, utan <code>sudo</code>:
+          </p>
+          <CodeBlock code={MAC_COMMAND} />
+          <ul className={styles.list}>
+            <li>
+              Nav|ERP körs i Docker Desktop. Saknas det erbjuder skriptet att hämta och installera det — svarar ni ja
+              godkänner ni Dockers villkor, och Macen frågar efter kontots lösenord. Docker Desktop är gratis för
+              företag med färre än 250 anställda och under 10 miljoner USD i omsättning.
+            </li>
+            <li>
+              Sedan gör skriptet samma sak som på en server: inställningarna, det färdigbyggda programmet, en
+              säkerhetskopia varje natt och kommandot nav — på en Mac utan sudo, till exempel{" "}
+              <code>nav status</code> och <code>nav uppdatera</code>.
+            </li>
+            <li>
+              Docker Desktop och Nav|ERP startar när ni loggar in på Macen, och skriptet erbjuder att hålla Macen
+              vaken på ström. Ska Macen klara sig själv efter en omstart behövs automatisk inloggning.
+            </li>
+            <li>
+              Frågar Macen om Docker får ta emot anslutningar, svara Tillåt — annars når de andra datorerna inte
+              Nav|ERP.
+            </li>
+          </ul>
+          <p>
+            Mer i manualen under{" "}
+            <Link href="/hjalp/drift-utveckling/#installera-pa-en-mac">Installera på en Mac</Link>.
+          </p>
         </section>
 
         <section id="steg-for-steg" className={styles.manual} aria-labelledby="steg-for-steg-rubrik">

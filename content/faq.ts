@@ -78,7 +78,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
         id: "server",
         question: "Vad behöver servern?",
         answer:
-          "En Linux-server, antingen en hyrd virtuell server eller en maskin i ert eget nätverk. Med installationsskriptet för Ubuntu och Debian räcker 2 processorkärnor, 2 GB minne och 20 GB disk för ett mindre företag, och skriptet installerar Docker och det andra som behövs. En Mac går också, med ett eget installationsskript. Användarna behöver bara en webbläsare.",
+          "En Linux-server, antingen en hyrd virtuell server eller en maskin i ert eget nätverk. Med installationsskriptet för Ubuntu och Debian räcker 2 processorkärnor, 2 GB minne och 20 GB disk för ett mindre företag, och skriptet installerar Docker och det andra som behövs. En Mac, en LXC på Proxmox VE eller en Synology NAS går också, med egna installationsskript. Användarna behöver bara en webbläsare.",
         more: { href: "/kom-igang/#krav", label: "Uppmätta krav och installationen" },
       },
       {

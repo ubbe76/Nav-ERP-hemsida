@@ -81,7 +81,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
         title: "Tillverkningsorder",
         points: [
           "Flödet frisläppt → pågår → klar → stängd, med statusövergångar som kontrolleras i systemet.",
-          "Materialförbrukning och tidrapportering mot ordern, med rapporteringslogg och möjlighet att ångra.",
+          "Materialförbrukning och tidrapportering mot ordern, med rapporteringslogg och möjlighet att ångra. Rapporteringsloggen för alla ordrar samlat filtreras på datum, resurs och anställd.",
           "Rapportera för hand från en arbetslapp: tiden och antalen för en operation i ett svep, förifyllda med det som återstår, med sök och skanning.",
           "Efterkalkyl per order: vad materialet och tiden faktiskt kostade — eller för ett urval ordrar i ett svep med Efterkalkylera flera.",
           "Material och operationer kan ändras på en frisläppt order, bara för den ordern, och väntande operationer planeras om direkt.",
@@ -125,6 +125,7 @@ export const FEATURE_AREAS: FeatureArea[] = [
           "Maskiner och personal med timkostnad, TO-påslag och veckoschema.",
           "Alternativa resurser per operation med egna tider. Beläggningen och Leveranstidskontrollen föreslår ett alternativ när den ordinarie är full.",
           "Produktionsgrupper, och legoresurser med standardleverantör och ledtider.",
+          "Varje resurs visar operationerna i beredningen som ligger på den, och Byt resurs flyttar valda operationer till en annan resurs, också på öppna tillverkningsordrar.",
           "Import av resurser från fil.",
         ],
       },

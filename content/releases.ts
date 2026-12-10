@@ -12,6 +12,30 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.8.42",
+    date: "2026-12-10",
+    summary:
+      "Nav kan nu installeras med ett kommando på en server med Ubuntu eller Debian. Installationsskriptet installerar Docker, hämtar färdigbyggda program och lägger upp säkerhetskopian, och kommandot nav sköter uppdateringar och säkerhetskopior efteråt. Tillverkning har fått en rapporteringslogg med alla ordrars rapporteringar, och en sida per resurs med operationerna i beredningen, där Byt resurs flyttar valda operationer till en annan resurs.",
+    breaking: [
+      "En migration körs när API:et startar (0248). Den lägger till ett index på tillverkningsordrarnas rapporteringar, för rapporteringsloggen. Ingen ändring krävs i `.env`.",
+      "`docker-compose.yml` namnger nu API- och webbimagen `ghcr.io/ubbe76/nav-erp-api` och `ghcr.io/ubbe76/nav-erp-web`, med versionen ur det nya, valfria `NAV_VERSION` i `.env`. Den som uppdaterar som förut med `git pull` och `docker compose up -d --build` bygger som tidigare. Den som i stället vill hämta de färdigbyggda programmen sätter `NAV_VERSION=0.8.42` i `.env` och kör `docker compose pull` och `docker compose up -d --no-build`.",
+    ],
+    added: [
+      "Installationsskriptet för Ubuntu och Debian: `curl -fsSL https://raw.githubusercontent.com/ubbe76/Nav-ERP/main/scripts/installera.sh | sudo bash`. Det kontrollerar servern, installerar Docker, lägger upp kontot `naverp`, hämtar senaste versionen, skapar `.env` med alla hemligheter, startar Nav, lägger upp en säkerhetskopia varje natt och visar till sist adressen, engångskoden för den första användaren och krypteringsnyckeln. Nav öppnas bara i det lokala nätet, och en publik adress kräver ett uttryckligt ja.",
+      "Kommandot `nav` på en server som installerats med skriptet: `sudo nav status`, `sudo nav uppdatera` (säkerhetskopierar först och går till senaste versionen, eller till en viss version), `sudo nav säkerhetskopia`, `sudo nav loggar`, `sudo nav starta`, `sudo nav stoppa`, `sudo nav omstart`, `sudo nav kod`, `sudo nav adress` och `sudo nav version`.",
+      "Färdigbyggda program: varje version byggs för x86 (amd64) och ARM (arm64) och läggs på ghcr.io, märkt med versionen och `latest`. En server som hämtar dem behöver inget bygge, så 2 GB minne och 20 GB disk räcker.",
+      "Tillverkning → Rapporteringslogg: allt som rapporterats på tillverkningsordrarna i en lista, senaste först, med tid, order, rapportering, artikel, operation, resurs, OK, kasserat, inlevererat, timmar och vem. Listan filtreras på sökord, sorts rapportering, resurs, anställd och datum, kan dölja ångrade rapporteringar och kan exporteras.",
+      "Operationer i beredningen i radens meny (⋯) i Resurser och Legoresurser: alla operationer i artiklarnas beredning som ligger på resursen, som ordinarie eller alternativ, med tiderna resursen kör dem med (för en legoresurs leverantör och priser) och kolumnen Öppna TO. Listan kan exporteras, och en rad öppnar artikelns flik Beredning.",
+      "Byt resurs… på samma sida flyttar valda operationer till en annan aktiv resurs av samma slag, som ordinarie eller i alternativets plats. En operation där den nya resursen redan finns byts inte, och Byt de övriga flyttar resten. Med Byt också på öppna tillverkningsordrar byts operationerna också på frisläppta och pågående ordrar, som med Ändra på TO-kortet, utom där någon är instämplad eller en legooperation har inköpsorder. Bytet syns i händelseloggen.",
+      "API: `GET /manufacturing-reports` med `from`, `to`, `type`, `workCenterId`, `employeeId` och `hideUndone`. `GET /work-centers/:id/routing-operations` (och `/csv`) och `POST /work-centers/:id/routing-operations/switch` med `toWorkCenterId`, `operationIds`, `skipBlocked` och `includeOpenOrders`. Operationer som inte kan bytas ger 409 `work-center-switch-blocked` med `problems`.",
+    ],
+    changed: [
+      "API-containerns hälsokontroll väntar upp till 10 minuter vid start (`start_period`), så att `docker compose up` inte ger upp medan den första starten på en tom databas kör alla migrationer.",
+      "Webbens port på servern kan väljas med det nya, valfria `WEB_PORT` i `.env`. Utan det är porten 3000 som förut.",
+      "Manualen beskriver Rapporteringslogg, Operationer i beredningen och Byt resurs (Tillverkning) och installationsskriptet och kommandot `nav` (Drift och utveckling).",
+    ],
+  },
+  {
     version: "0.8.41",
     date: "2026-12-09",
     summary:

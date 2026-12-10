@@ -15,7 +15,7 @@ import styles from "./page.module.css";
 export const metadata: Metadata = {
   title: "Kom igång: installera med ett kommando",
   description:
-    "Installera Nav|ERP på en egen Ubuntu- eller Debian-server eller en Mac med ett kommando, eller steg för steg med Docker: uppmätta serverkrav, import av register, uppdatering, backup och en demo att prova först.",
+    "Installera Nav|ERP på en egen Ubuntu- eller Debian-server, en Mac eller Proxmox VE med ett kommando, eller steg för steg med Docker: uppmätta serverkrav, import av register, uppdatering, backup och en demo att prova först.",
 };
 
 // Installationsskriptet (scripts/installera.sh i Nav-ERP, från version
@@ -27,6 +27,9 @@ const READ_FIRST = `curl -fsSL -o installera.sh ${SITE.rawUrl}/main/scripts/inst
 // The Mac's own script (scripts/installera-mac.sh, from version 0.8.43, the
 // user's test on a real Mac 2026-12-10): Docker Desktop, no sudo.
 const MAC_COMMAND = `curl -fsSL ${SITE.rawUrl}/main/scripts/installera-mac.sh | bash`;
+// Proxmox VE (scripts/installera-proxmox.sh, 2026-12-10): a container on the
+// host, installera.sh inside it.
+const PROXMOX_COMMAND = `curl -fsSL ${SITE.rawUrl}/main/scripts/installera-proxmox.sh | bash`;
 
 const STEPS: Step[] = [
   {
@@ -98,7 +101,7 @@ export default function GetStartedPage() {
       <PageHero
         eyebrow="Kom igång"
         title="Från tom server till inloggad"
-        lead="Nav|ERP körs i Docker: databas, API och webb i tre containrar. På en Ubuntu- eller Debian-server, eller en Mac, installeras allt med ett kommando — det räcker att kunna klistra in det i en terminal."
+        lead="Nav|ERP körs i Docker: databas, API och webb i tre containrar. På en Ubuntu- eller Debian-server, en Mac eller Proxmox VE installeras allt med ett kommando — det räcker att kunna klistra in det i en terminal."
       />
 
       <div className="container">
@@ -123,8 +126,8 @@ export default function GetStartedPage() {
               En Linux-server — en maskin i ert eget nätverk eller en VPS, med x86 eller 64-bitars ARM. Med
               installationsskriptet ska den köra Ubuntu eller Debian; Docker, Node.js och PostgreSQL behövs inte i
               förväg. Andra Linux-system: <a href="#steg-for-steg">Installera steg för steg</a>. En Mac går också, se{" "}
-              <a href="#mac">På Mac</a>, och vill ni prova på en Windows-dator, se <a href="#windows">På Windows</a>{" "}
-              nedan.
+              <a href="#mac">På Mac</a>, liksom en LXC på Proxmox VE, se <a href="#proxmox">På Proxmox VE</a>, och
+              vill ni prova på en Windows-dator, se <a href="#windows">På Windows</a> nedan.
             </li>
             <li>Ett konto på servern som får använda <code>sudo</code>.</li>
             <li>
@@ -236,6 +239,40 @@ export default function GetStartedPage() {
           <p>
             Mer i manualen under{" "}
             <Link href="/hjalp/drift-utveckling/#installera-pa-en-mac">Installera på en Mac</Link>.
+          </p>
+        </section>
+
+        <section id="proxmox" className={`${styles.needs} ${styles.install}`} aria-labelledby="proxmox-rubrik">
+          <h2 id="proxmox-rubrik" className={styles.h2}>
+            På Proxmox VE
+          </h2>
+          <p>
+            Har ni en server med Proxmox VE (version 8 eller senare) installeras Nav|ERP i en egen LXC. Kör
+            kommandot i serverns skal i Proxmox webbgränssnitt (servern under Datacenter, sedan Shell):
+          </p>
+          <CodeBlock code={PROXMOX_COMMAND} />
+          <ul className={styles.list}>
+            <li>
+              Skriptet frågar om LXC:n ska ha en fast adress (annars får den en från routern), visar
+              inställningarna och skapar LXC:n efter ett ja: Debian utan privilegier, 2 kärnor, 2 GB minne och 20
+              GB disk, som startar med servern.
+            </li>
+            <li>
+              Sedan installerar det Nav|ERP i LXC:n med samma skript som på en server och visar adressen,
+              engångskoden och krypteringsnyckeln.
+            </li>
+            <li>
+              Kommandot nav körs i LXC:n, utan sudo: öppna LXC:ns Console i Proxmox, eller skriv{" "}
+              <code>pct enter</code> och LXC:ns nummer i serverns skal.
+            </li>
+            <li>
+              Får LXC:n sin adress från routern, reservera den där så att den inte byts. Säkerhetskopiera också
+              hela LXC:n med Proxmox egen backup till en annan disk.
+            </li>
+          </ul>
+          <p>
+            Mer i manualen under{" "}
+            <Link href="/hjalp/drift-utveckling/#installera-pa-proxmox-ve">Installera på Proxmox VE</Link>.
           </p>
         </section>
 

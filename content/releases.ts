@@ -12,6 +12,27 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.8.43",
+    date: "2026-12-10",
+    summary:
+      "Nav kan nu installeras med ett kommando också på en Mac, med Apple-processor eller Intel. Skriptet installerar Docker Desktop om det saknas, hämtar det färdigbyggda programmet, startar Nav när man loggar in och säkerhetskopierar databasen varje natt. Kommandot nav fungerar likadant på Macen, utan sudo.",
+    breaking: [
+      "Inga migrationer.",
+      "`API_PORT` i `.env` styr nu också porten API:t publiceras på (bara på serverns egen adress), och det nya, valfria `POSTGRES_PORT` porten för databasen. Utan dem är det 4000 och 5432 som förut. Den som har ändrat `API_PORT` får API:t på den porten efter uppdateringen.",
+    ],
+    added: [
+      "Installationsskriptet för Mac: `curl -fsSL https://raw.githubusercontent.com/ubbe76/Nav-ERP/main/scripts/installera-mac.sh | bash` i Terminal, som det konto Nav ska höra till. Det kontrollerar Macen, installerar Docker Desktop om det saknas (Dockers villkor godkänns med ett ja, och Macen frågar efter kontots lösenord), hämtar senaste versionen till `~/Nav-ERP`, skriver `.env` med alla hemligheter, hämtar de färdigbyggda programmen och startar Nav. Till sist visar det adressen, engångskoden och krypteringsnyckeln.",
+      "På Macen startar Docker Desktop, och med det Nav, när man loggar in, och databasen säkerhetskopieras varje natt kl. 02.30 till `~/backups/nav-erp` — har Macen sovit görs kopian när den vaknar. Skriptet erbjuder att hålla Macen vaken på ström och att starta den igen efter ett strömavbrott.",
+      "Kommandot `nav` på Macen utan sudo: `nav status`, `nav uppdatera`, `nav säkerhetskopia` och de andra. En uppdatering hämtar den nya versionen och lägger den förra i `~/Nav-ERP.forra`.",
+      "Installationsskriptet för Linux och det för Mac väljer en ledig port för databasen och API:t när 5432 eller 4000 redan används, till exempel av en annan PostgreSQL.",
+    ],
+    changed: [
+      "README:n har installationskommandona direkt under introduktionen, och Komma igång börjar med att installera och använda Nav. Utvecklarnas avsnitt heter Installation för utveckling.",
+      "Kommandot `nav` och den nattliga säkerhetskopian fungerar med både Linux och macOS. Säkerhetskopians logg skriver tidszonen som `+0100` i stället för `+01:00`.",
+      "Manualen beskriver installationen på en Mac (Drift och utveckling: Installera på en Mac).",
+    ],
+  },
+  {
     version: "0.8.42",
     date: "2026-12-10",
     summary:

@@ -37,7 +37,7 @@ export default function FaqPage() {
           <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
         </p>
       </div>
-      <CtaBand title="Prova själva" text="Installera Nav|ERP och skapa exempeldata med ett klick.">
+      <CtaBand title="Prova själva" text="Installera Nav|ERP och skapa exempeldata med ett kommando.">
         <div className="btnRow">
           <Link href="/kom-igang/" className="btn btnPrimary">
             Kom igång gratis

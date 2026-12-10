@@ -195,6 +195,10 @@ export default function GetStartedPage() {
               <code>sudo nav loggar</code> — loggarna, om något krånglar
             </li>
             <li>
+              <code>sudo nav exempeldata</code> — ett påhittat företag att prova med, och{" "}
+              <code>sudo nav börja-om</code> när ni vill börja på riktigt
+            </li>
+            <li>
               <code>sudo nav hjälp</code> — alla kommandon
             </li>
           </ul>

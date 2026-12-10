@@ -12,6 +12,23 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.8.45",
+    date: "2026-12-10",
+    summary:
+      "Nav kan nu installeras med ett kommando också på Proxmox VE, i en egen LXC, och på en Synology NAS med Container Manager. Kommandot nav kan byta adressen Nav öppnas på, och det körs utan sudo där sudo saknas.",
+    breaking: ["Inga migrationer. Ingen ändring krävs i `.env`."],
+    added: [
+      "Installationsskriptet för Proxmox VE (version 8 eller senare): `curl -fsSL https://raw.githubusercontent.com/ubbe76/Nav-ERP/main/scripts/installera-proxmox.sh | bash` i Proxmox-serverns skal (servern under Datacenter, sedan Shell). Det skapar en Debian-LXC utan privilegier med det Docker behöver (nesting och keyctl), 2 kärnor, 2 GB minne och 20 GB disk, som startar när servern startar, och kör installationsskriptet för servrar i den. LXC:n får sin adress från routern, eller en fast adress med `--ip`; fler val står i manualen. I LXC:n körs `nav` utan sudo, från LXC:ns Console i Proxmox eller med `pct exec <id> -- nav status` från serverns skal.",
+      "Installationsskriptet för Synology NAS med DSM 7.2 eller senare och Container Manager: `curl -fsSL https://raw.githubusercontent.com/ubbe76/Nav-ERP/main/scripts/installera-synology.sh | sudo bash`, över SSH som en administratör. Nav installeras i den delade mappen `docker/nav-erp`, och säkerhetskopiorna hamnar i `docker/nav-erp-backups`, så att de kan tas med i en Hyper Backup-uppgift. Den nattliga säkerhetskopian läggs in i DSM:s Task Scheduler en gång, och skriptet visar stegen. `sudo nav status`, `sudo nav uppdatera` och de andra kommandona fungerar som på en server, och `nav` startar Container Manager om det är stoppat. Skriptet är nytt — stöter du på något, skriv gärna en felrapport på GitHub.",
+      "`nav adress <ny adress>` byter adressen Nav öppnas på (`WEB_ORIGIN` i `.env`) och startar om Nav, till exempel när serverns adress från routern har bytts. Utan adress visar kommandot den som gäller, som förut.",
+      "Det valfria `NAV_BACKUP_DIR` i `.env` väljer var `nav` och den nattliga säkerhetskopian lägger databasens kopior. Utan det är det som förut `backups/nav-erp` i kontots hemkatalog.",
+    ],
+    changed: [
+      "Installationsskriptet för servrar och kommandot `nav` visar kommandona utan `sudo` där sudo saknas och man redan är root, som i Debians LXC och på en minimal Debian.",
+      "README:n och Kom igång har kommandona för Proxmox VE och Synology, och manualen beskriver båda (Drift och utveckling: Installera på Proxmox VE och Installera på Synology NAS).",
+    ],
+  },
+  {
     version: "0.8.44",
     date: "2026-12-10",
     summary:

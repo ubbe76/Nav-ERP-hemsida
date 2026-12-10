@@ -25,7 +25,7 @@ export const RELEASES: Release[] = [
       "`sudo nav börja-om` tömmer hela databasen och startar Nav som en ny installation, så att man kan prova med exempeldata och sedan börja på riktigt på samma server. Kommandot tar en säkerhetskopia först och kräver att man skriver RADERA. Därefter skapas den första användaren med engångskoden (`sudo nav kod`).",
     ],
     changed: [
-      "`nav uppdatera` tar bort förra versionens färdigbyggda program efter uppdateringen. Tidigare låg varje gammal version kvar och tog omkring 1 GB disk.",
+      "`nav uppdatera` tar bort förra versionens färdigbyggda program när uppdateringen är klar. Tidigare låg varje gammal version kvar och tog omkring 1 GB disk. Det gäller från nästa uppdatering: uppdateringen till 0.8.44 körs av 0.8.43:s `nav`, så 0.8.43:s program ligger kvar till dess.",
       "Kom igång inne i Nav länkar till manualens avsnitt om exempeldata (Prova med exempeldata) i stället för till den borttagna sidan. Installationsskripten tipsar om `nav exempeldata` och `nav börja-om` när installationen är klar.",
       "Manualen beskriver kommandona (System: Exempeldata, och Drift och utveckling: Kommandot nav).",
     ],

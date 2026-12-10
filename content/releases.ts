@@ -12,6 +12,25 @@ export interface Release {
 
 export const RELEASES: Release[] = [
   {
+    version: "0.8.44",
+    date: "2026-12-10",
+    summary:
+      "Exempeldata skapas nu med ett kommando på servern, sudo nav exempeldata, i stället för på en sida i Nav. Det nya kommandot nav börja-om tömmer databasen när man har provat färdigt och vill börja på riktigt. nav uppdatera tar dessutom bort förra versionens program, så att de inte fyller disken.",
+    breaking: [
+      "Inga migrationer.",
+      "Sidan System → Exempeldata är borttagen, och API:ts `GET /demo-data` och `POST /demo-data` med den (de svarar nu 404). Exempeldata skapas med `sudo nav exempeldata` (på en Mac `nav exempeldata`) eller, för den som installerat för hand, `docker compose exec api node apps/api/dist/exempeldata.js` i katalogen med `docker-compose.yml`.",
+    ],
+    added: [
+      "`sudo nav exempeldata` skapar det påhittade företaget — en tillverkare av rostfri storköksinredning — och skriver vad som skapades. Som förut går det bara på en tom installation: finns det redan artiklar, kunder, leverantörer eller resurser säger kommandot vilket register som inte är tomt, och ingenting ändras.",
+      "`sudo nav börja-om` tömmer hela databasen och startar Nav som en ny installation, så att man kan prova med exempeldata och sedan börja på riktigt på samma server. Kommandot tar en säkerhetskopia först och kräver att man skriver RADERA. Därefter skapas den första användaren med engångskoden (`sudo nav kod`).",
+    ],
+    changed: [
+      "`nav uppdatera` tar bort förra versionens färdigbyggda program efter uppdateringen. Tidigare låg varje gammal version kvar och tog omkring 1 GB disk.",
+      "Kom igång inne i Nav länkar till manualens avsnitt om exempeldata (Prova med exempeldata) i stället för till den borttagna sidan. Installationsskripten tipsar om `nav exempeldata` och `nav börja-om` när installationen är klar.",
+      "Manualen beskriver kommandona (System: Exempeldata, och Drift och utveckling: Kommandot nav).",
+    ],
+  },
+  {
     version: "0.8.43",
     date: "2026-12-10",
     summary:

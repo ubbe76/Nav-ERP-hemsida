@@ -391,6 +391,40 @@ export default function GetStartedPage() {
             </ul>
           </div>
         </section>
+
+        <section id="avinstallera" className={`${styles.needs} ${styles.uninstall}`} aria-labelledby="avinstallera-rubrik">
+          <h2 id="avinstallera-rubrik" className={styles.h2}>
+            Avinstallera
+          </h2>
+          <p>
+            När Nav|ERP avinstalleras raderas databasen. Bokföringslagen kräver att räkenskapsinformationen sparas i
+            sju år, så ladda först ner en sista säkerhetskopia under System → Säkerhetskopiering och en SIE-fil för
+            varje räkenskapsår under Ekonomi → SIE-filer. Spara dem utanför servern tillsammans med
+            krypteringsnyckeln.
+          </p>
+          <ul className={styles.list}>
+            <li>
+              <strong>Server:</strong> <code>sudo docker compose down --volumes --rmi all</code> i{" "}
+              <code>/home/naverp/Nav-ERP</code> tar bort containrarna, databasen och programmet. Ta sedan bort den
+              nattliga säkerhetskopian, kommandot nav och kontot naverp.
+            </li>
+            <li>
+              <strong>Mac:</strong> samma kommando, utan sudo, i <code>~/Nav-ERP</code>. Ta sedan bort mappen,
+              kommandot nav och de två jobben som startar Docker Desktop och tar säkerhetskopian.
+            </li>
+            <li>
+              <strong>Proxmox VE:</strong> ta bort LXC:n — allt finns i den.
+            </li>
+            <li>
+              <strong>Synology NAS:</strong> ta bort säkerhetskopians uppgift i Task Scheduler och kör samma kommando
+              i <code>docker/nav-erp</code>. Ta sedan bort mappen och kommandot nav.
+            </li>
+          </ul>
+          <p>
+            Alla kommandon står i manualen under{" "}
+            <Link href="/hjalp/drift-utveckling/#avinstallera-nav">Avinstallera Nav</Link>.
+          </p>
+        </section>
       </div>
 
       <CtaBand

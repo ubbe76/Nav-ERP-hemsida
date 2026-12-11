@@ -68,7 +68,8 @@
   color: var(--color-text-secondary);
 }
 
-.windows {
+.windows,
+.uninstall {
   display: grid;
   gap: 12px;
   margin-top: 72px;
@@ -130,7 +131,9 @@
 }
 
 .install > p,
-.install .list + p {
+.install .list + p,
+.uninstall > p,
+.uninstall .list + p {
   margin: 0;
 }
 

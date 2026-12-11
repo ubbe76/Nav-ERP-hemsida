@@ -23,7 +23,10 @@ export const metadata: Metadata = {
 // Docker should not be scared off. The full manual installation stays below
 // as Installera steg för steg.
 const INSTALL_COMMAND = `curl -fsSL ${SITE.rawUrl}/main/scripts/installera.sh | sudo bash`;
-const READ_FIRST = `curl -fsSL -o installera.sh ${SITE.rawUrl}/main/scripts/installera.sh\nless installera.sh\nsudo bash installera.sh`;
+// The sudo line in a block of its own: sudo throws away lines pasted after
+// it when it asks for the password (the user 2026-12-11), and less would
+// take them as keystrokes.
+const READ_FIRST = `curl -fsSL -o installera.sh ${SITE.rawUrl}/main/scripts/installera.sh\nless installera.sh`;
 // The Mac's own script (scripts/installera-mac.sh, from version 0.8.43, the
 // user's test on a real Mac 2026-12-10): Docker Desktop, no sudo.
 const MAC_COMMAND = `curl -fsSL ${SITE.rawUrl}/main/scripts/installera-mac.sh | bash`;
@@ -39,13 +42,21 @@ const STEPS: Step[] = [
     title: "Installera Docker och skapa ett servicekonto",
     text: (
       <>
-        På en ny Ubuntu- eller Debian-server (hoppa över första raden om Docker redan finns). Nav|ERP körs av ett eget
-        konto, här <code>naverp</code> — inte root och inte ert personliga konto. Det äger koden, <code>.env</code>{" "}
-        och säkerhetskopiorna. Lägg bara det kontot i gruppen <code>docker</code>: medlemskap där är i praktiken
-        root-behörighet på servern.
+        På en ny Ubuntu- eller Debian-server installerar det första kommandot Docker (hoppa över det om Docker redan
+        finns). Nav|ERP körs av ett eget konto, här <code>naverp</code> — inte root och inte ert personliga konto. Det
+        äger koden, <code>.env</code> och säkerhetskopiorna. Lägg bara det kontot i gruppen <code>docker</code>:
+        medlemskap där är i praktiken root-behörighet på servern.
       </>
     ),
-    code: 'curl -fsSL https://get.docker.com | sh\nsudo adduser --disabled-password --gecos "Nav|ERP" naverp\nsudo usermod -aG docker naverp',
+    // One command per block, or joined with &&: sudo throws away lines pasted
+    // after it when it asks for the password (the user 2026-12-11).
+    code: "curl -fsSL https://get.docker.com | sh",
+    more: (
+      <>
+        <p>Skapa sedan kontot:</p>
+        <CodeBlock code={'sudo adduser --disabled-password --gecos "Nav|ERP" naverp && sudo usermod -aG docker naverp'} />
+      </>
+    ),
   },
   {
     title: "Hämta och konfigurera",
@@ -63,7 +74,13 @@ const STEPS: Step[] = [
         internt nätverk, sätt även <code>COOKIE_SECURE=false</code>, annars går det inte att logga in.
       </>
     ),
-    code: `sudo -iu naverp\ngit clone ${SITE.cloneUrl}\ncd Nav-ERP\ncp .env.example .env\nchmod 600 .env`,
+    code: "sudo -iu naverp",
+    more: (
+      <>
+        <p>Kör sedan, som naverp:</p>
+        <CodeBlock code={`git clone ${SITE.cloneUrl}\ncd Nav-ERP\ncp .env.example .env\nchmod 600 .env`} />
+      </>
+    ),
   },
   {
     title: "Starta",
@@ -181,9 +198,11 @@ export default function GetStartedPage() {
           <p>
             Nav|ERP installeras för ert lokala nätverk, och skriptet öppnar ingenting mot internet. Ska det nås
             hemifrån, gör det genom en VPN — <Link href="/guider/">Guider</Link> visar hur med Tailscale, NetBird och
-            Twingate. Vill ni läsa skriptet innan det körs:
+            Twingate. Vill ni läsa skriptet innan det körs, ladda ner det och läs det (<code>q</code> avslutar):
           </p>
           <CodeBlock code={READ_FIRST} />
+          <p>och kör det sedan:</p>
+          <CodeBlock code="sudo bash installera.sh" />
           <h3 id="nav" className={styles.h3}>
             Kommandot nav
           </h3>

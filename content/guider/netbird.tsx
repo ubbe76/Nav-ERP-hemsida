@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { CodeBlock } from "@/components/CodeBlock";
 import type { Guide } from "./index";
 import { bindWebLocallyStep, caddySteps, navEnvStep, usersStep } from "./shared";
 
@@ -43,7 +44,16 @@ export const NETBIRD: Guide = {
           <code>--management-url https://er-netbird-server</code>.
         </>
       ),
-      code: "curl -fsSL https://pkgs.netbird.io/install.sh | sh\nsudo netbird up --setup-key <NYCKELN>\nnetbird status",
+      // The install script asks for the sudo password, and sudo throws away
+      // lines pasted after it (the user 2026-12-11) — the rest in a block of
+      // its own, joined with &&.
+      code: "curl -fsSL https://pkgs.netbird.io/install.sh | sh",
+      more: (
+        <>
+          <p>Anslut sedan med nyckeln:</p>
+          <CodeBlock code="sudo netbird up --setup-key <NYCKELN> && netbird status" />
+        </>
+      ),
     },
     {
       title: "Peka namnet på serverns NetBird-adress",

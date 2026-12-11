@@ -42,7 +42,9 @@ export const TAILSCALE: Guide = {
           kort, t.ex. <code>nav</code> — namnet blir en del av adressen.
         </>
       ),
-      code: "curl -fsSL https://tailscale.com/install.sh | sh\nsudo tailscale up",
+      // One line: sudo throws away lines pasted after it when it asks for the
+      // password (the user 2026-12-11).
+      code: "curl -fsSL https://tailscale.com/install.sh | sh && sudo tailscale up",
     },
     {
       title: "Slå på https i adminkonsolen",
@@ -81,7 +83,7 @@ export const TAILSCALE: Guide = {
           certifikatet är hämtat.
         </>
       ),
-      code: "sudo tailscale serve --bg --https=443 http://127.0.0.1:3000\ntailscale serve status",
+      code: "sudo tailscale serve --bg --https=443 http://127.0.0.1:3000 && tailscale serve status",
     },
     {
       title: "Bestäm vem som når servern",

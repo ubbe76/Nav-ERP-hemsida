@@ -1,9 +1,10 @@
 .hub {
   position: relative;
   width: 100%;
-  max-width: 760px;
+  max-width: 780px;
   aspect-ratio: 1;
   margin: 0 auto;
+  container-type: inline-size;
 }
 
 /* The hub draws its spokes instead of fading in as a block. */
@@ -20,9 +21,9 @@
 }
 
 .lines line {
-  stroke: var(--wordmark-symbol);
-  stroke-width: 2.4;
+  stroke-width: 0.55;
   stroke-linecap: round;
+  opacity: 0.85;
 }
 
 .hub[data-reveal="pending"] .lines line {
@@ -36,6 +37,19 @@
   transition: stroke-dashoffset 900ms var(--ease-out);
 }
 
+/* The rings around the calculation, like the logo's hub. */
+.ring {
+  fill: none;
+  stroke: var(--wordmark-symbol);
+  stroke-width: 0.25;
+  opacity: 0.4;
+}
+
+.ringOuter {
+  stroke-width: 0.2;
+  opacity: 0.18;
+}
+
 .spokes {
   margin: 0;
   padding: 0;
@@ -44,54 +58,108 @@
 
 .spoke {
   position: absolute;
-  width: 25%;
+  z-index: 1;
+  width: 30%;
   transform: translate(-50%, -50%);
 }
 
+/* The area's module colour is the spoke's currentColor: the card's edge,
+   tint and icon mix it (the texts have their own colours). */
+.spoke[data-module="stock"] {
+  color: var(--module-stock);
+}
+
+.spoke[data-module="purchase"] {
+  color: var(--module-purchase);
+}
+
+.spoke[data-module="manufacturing"] {
+  color: var(--module-manufacturing);
+}
+
+.spoke[data-module="staff"] {
+  color: var(--module-staff);
+}
+
+.spoke[data-module="sales"] {
+  color: var(--module-sales);
+}
+
+.spoke[data-module="finance"] {
+  color: var(--module-finance);
+}
+
 .card {
-  display: grid;
-  gap: 2px;
-  padding: 14px 16px;
-  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in oklab, currentColor 30%, var(--color-border));
   border-radius: var(--radius-kpi-card);
-  background: var(--color-surface);
-  text-align: center;
+  background: color-mix(in oklab, currentColor 6%, var(--color-surface));
+  color: inherit;
+  box-shadow: var(--shadow-popover);
   text-decoration: none;
   transition: border-color 150ms ease, transform 150ms var(--ease-out);
 }
 
 .card:hover {
-  border-color: var(--wordmark-symbol);
+  border-color: currentColor;
   transform: translateY(-2px);
+}
+
+.icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: color-mix(in oklab, currentColor 16%, var(--color-surface));
+}
+
+.texts {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
 }
 
 .label {
   font-family: var(--font-display);
   font-size: 17px;
   font-weight: 600;
+  line-height: 1.25;
   color: var(--color-text-primary);
 }
 
 .text {
   font-size: 13px;
+  line-height: 1.35;
   color: var(--color-text-muted);
 }
 
 .center {
   position: absolute;
+  z-index: 2;
   left: 50%;
   top: 50%;
   display: grid;
   place-content: center;
+  justify-items: center;
   gap: 2px;
   width: 24%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--accent);
+  background: radial-gradient(circle at 32% 26%, color-mix(in oklab, var(--accent) 86%, var(--accent-text)), var(--accent) 72%);
   color: var(--accent-text);
   text-align: center;
   text-decoration: none;
   transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 7px color-mix(in oklab, var(--wordmark-symbol) 16%, transparent);
+}
+
+.centerIcon {
+  opacity: 0.9;
 }
 
 .centerLabel {
@@ -102,6 +170,27 @@
 
 .centerText {
   font-size: 13px;
+}
+
+/* A narrower hub (tablet width) keeps the labels on one line. */
+@container (max-width: 700px) {
+  .card {
+    gap: 8px;
+    padding: 10px 11px;
+  }
+
+  .icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .label {
+    font-size: 15px;
+  }
+
+  .text {
+    font-size: 12px;
+  }
 }
 
 @media (max-width: 640px) {
@@ -118,13 +207,22 @@
   .center {
     position: static;
     order: 1;
+    grid-template-columns: auto 1fr;
+    place-content: start;
+    justify-items: start;
+    align-items: center;
+    column-gap: 12px;
     width: auto;
     aspect-ratio: auto;
     padding: 16px 20px;
     border-radius: var(--radius-kpi-card);
-    place-content: start;
     text-align: left;
     transform: none;
+    box-shadow: none;
+  }
+
+  .centerIcon {
+    grid-row: span 2;
   }
 
   .spokes {
@@ -140,6 +238,6 @@
   }
 
   .card {
-    text-align: left;
+    box-shadow: none;
   }
 }

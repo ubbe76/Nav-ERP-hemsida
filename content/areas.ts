@@ -1,4 +1,4 @@
-import { Boxes, Calculator, Clock, Factory, Landmark, ShoppingCart, type LucideIcon } from "lucide-react";
+import { Boxes, Calculator, Clock, Factory, Landmark, Receipt, ShoppingCart, type LucideIcon } from "lucide-react";
 import type { ScreenshotKey } from "./screenshots";
 
 // The six feature areas. Every claim here is backed by the user manual
@@ -839,21 +839,30 @@ export function manualHref(ref: ManualRef): string {
   return `/hjalp/${ref.chapter}/${ref.anchor ? `#${ref.anchor}` : ""}`;
 }
 
+/** The app's module colours (tokens.css --module-*), so the hub has the
+ *  colours a visitor then sees in the demo's menu. */
+export type HubModule = "stock" | "purchase" | "manufacturing" | "staff" | "sales" | "finance";
+
 export interface HubSpoke {
   label: string;
   text: string;
   href: string;
+  icon: LucideIcon;
+}
+
+export interface HubArea extends HubSpoke {
+  module: HubModule;
 }
 
 // The hub on the start page: six spokes like the logo, clockwise from
 // twelve o'clock, with the calculation in the centre — every cost ends up there.
-export const HUB_SPOKES: HubSpoke[] = [
-  { label: "Artiklar & lager", text: "Spårbart saldo", href: "/funktioner/lager-och-artiklar/" },
-  { label: "Inköp", text: "Förfrågan till inleverans", href: "/funktioner/inkop-och-forsaljning/#inkop" },
-  { label: "Tillverkning", text: "Order, beredning, beläggning", href: "/funktioner/tillverkning/" },
-  { label: "Personal & tid", text: "Stämpling till lön", href: "/funktioner/personal-tid-lon/" },
-  { label: "Försäljning", text: "Offert till faktura", href: "/funktioner/inkop-och-forsaljning/#forsaljning" },
-  { label: "Ekonomi", text: "Bokföring och bokslut", href: "/funktioner/ekonomi/" },
+export const HUB_SPOKES: HubArea[] = [
+  { label: "Artiklar & lager", text: "Spårbart saldo", href: "/funktioner/lager-och-artiklar/", icon: Boxes, module: "stock" },
+  { label: "Inköp", text: "Förfrågan till inleverans", href: "/funktioner/inkop-och-forsaljning/#inkop", icon: ShoppingCart, module: "purchase" },
+  { label: "Tillverkning", text: "Order, beredning, beläggning", href: "/funktioner/tillverkning/", icon: Factory, module: "manufacturing" },
+  { label: "Personal & tid", text: "Stämpling till lön", href: "/funktioner/personal-tid-lon/", icon: Clock, module: "staff" },
+  { label: "Försäljning", text: "Offert till faktura", href: "/funktioner/inkop-och-forsaljning/#forsaljning", icon: Receipt, module: "sales" },
+  { label: "Ekonomi", text: "Bokföring och bokslut", href: "/funktioner/ekonomi/", icon: Landmark, module: "finance" },
 ];
 
-export const HUB_CENTER: HubSpoke = { label: "Kalkyl", text: "Här landar allt", href: "/funktioner/kalkyl/" };
+export const HUB_CENTER: HubSpoke = { label: "Kalkyl", text: "Här landar allt", href: "/funktioner/kalkyl/", icon: Calculator };
